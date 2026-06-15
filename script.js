@@ -1,3 +1,103 @@
+// ==========================
+// FRAMEWORK7 INITIALISATION
+// ==========================
+
+var app = new Framework7({
+  el: '#app',
+  name: 'Glowra',
+  theme: 'ios'
+});
+
+// ---- Section navigation ----
+var sections = ['goals', 'water', 'diet', 'workout', 'cycle'];
+var currentSection = 'goals';
+
+// Tab accent colors per section
+var sectionColors = {
+  goals:   '#E8547A',
+  water:   '#3A9FD8',
+  diet:    '#3E9A70',
+  workout: '#7050C8',
+  cycle:   '#9040E8'
+};
+
+function navigateTo(section) {
+  // Hide all sections
+  for (var i = 0; i < sections.length; i++) {
+    var el = document.getElementById('section-' + sections[i]);
+    if (el) el.style.display = 'none';
+  }
+
+  // Show target section
+  var target = document.getElementById('section-' + section);
+  if (target) target.style.display = 'block';
+  currentSection = section;
+
+  // Update bottom tabbar
+  for (var j = 0; j < sections.length; j++) {
+    var tab = document.getElementById('tabnav-' + sections[j]);
+    if (tab) tab.classList.remove('glowra-tab-active');
+  }
+  var activeTab = document.getElementById('tabnav-' + section);
+  if (activeTab) activeTab.classList.add('glowra-tab-active');
+
+  // Update accent color
+  document.documentElement.style.setProperty(
+    '--tab-active', sectionColors[section] || '#E8547A'
+  );
+
+  // Scroll to top
+  var pageContent = document.querySelector('.page-content');
+  if (pageContent) pageContent.scrollTop = 0;
+
+  // Re-render the tracker for this section
+  setTimeout(function() {
+    if (section === 'goals')   {
+      renderGoals();
+      updateProgress();
+    }
+    if (section === 'water')   { renderWater(); }
+    if (section === 'diet')    {
+      renderDiet();
+      renderPastLog();
+      renderDietChart();
+    }
+    if (section === 'workout') {
+      renderExerciseList();
+      renderCardioList();
+      renderWorkoutChart();
+      renderPastWorkouts();
+      renderTemplateChips();
+    }
+    if (section === 'cycle')   { renderCycleMain(); }
+  }, 50);
+
+  return false;
+}
+
+// Re-render the tracker for this section
+setTimeout(function() {
+  if (section === 'goals')   { renderGoals(); updateProgress(); }
+  if (section === 'water')   { renderWater(); }
+  if (section === 'diet')    { renderDiet(); }
+}, 50);
+
+// ---- Theme toggle ----
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  var isDark = document.body.classList.contains('dark');
+  var icon = document.getElementById('navbar-theme-icon');
+  if (icon) icon.textContent = isDark ? 'sun_max' : 'moon';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// Restore dark mode on load
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark');
+  var themeIcon = document.getElementById('navbar-theme-icon');
+  if (themeIcon) themeIcon.textContent = 'sun_max';
+}
+
 // ---- Show the auth overlay ----
 function showAuthOverlay(tab) {
   var overlay = document.getElementById('auth-overlay');
@@ -54,6 +154,20 @@ function getCurrentUser() {
   return saved ? JSON.parse(saved) : null;
 }
 
+function clearInputErrors(ids) {
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.classList.remove('input-error');
+  }
+}
+
+function showInputError(id, errorEl, msg) {
+  var el = document.getElementById(id);
+  if (el) el.classList.add('input-error');
+  errorEl.textContent   = msg;
+  errorEl.style.display = 'block';
+}
+
 // ---- Sign up a new user ----
 function signupUser() {
   var name       = document.getElementById('signup-name').value.trim();
@@ -61,21 +175,26 @@ function signupUser() {
   var password   = document.getElementById('signup-password').value.trim();
   var errorEl    = document.getElementById('signup-error');
 
-  // Validate all fields are filled
-  if (!name || !identifier || !password) {
-    errorEl.textContent    = 'Please fill in all fields.';
-    errorEl.style.display  = 'block';
+  clearInputErrors(['signup-name', 'signup-identifier', 'signup-password']);
+  errorEl.style.display = 'none';
+
+  if (!name) {
+    showInputError('signup-name', errorEl, 'Please enter your name.');
     return;
   }
-
-  // Password must be at least 6 characters
+  if (!identifier) {
+    showInputError('signup-identifier', errorEl, 'Please enter your email or phone.');
+    return;
+  }
+  if (!password) {
+    showInputError('signup-password', errorEl, 'Please create a password.');
+    return;
+  }
   if (password.length < 6) {
-    errorEl.textContent    = 'Password must be at least 6 characters.';
-    errorEl.style.display  = 'block';
+    showInputError('signup-password', errorEl, 'Password must be at least 6 characters.');
     return;
   }
 
-  // Check if account already exists
   var users       = getUsers();
   var alreadyExists = false;
   for (var i = 0; i < users.length; i++) {
@@ -86,8 +205,7 @@ function signupUser() {
   }
 
   if (alreadyExists) {
-    errorEl.textContent    = 'An account with this email/phone already exists.';
-    errorEl.style.display  = 'block';
+    showInputError('signup-identifier', errorEl, 'An account with this email/phone already exists.');
     return;
   }
 
@@ -113,13 +231,18 @@ function loginUser() {
   var password   = document.getElementById('login-password').value.trim();
   var errorEl    = document.getElementById('login-error');
 
-  if (!identifier || !password) {
-    errorEl.style.display = 'block';
-    errorEl.textContent   = 'Please fill in all fields.';
+  clearInputErrors(['login-identifier', 'login-password']);
+  errorEl.style.display = 'none';
+
+  if (!identifier) {
+    showInputError('login-identifier', errorEl, 'Please enter your email or phone.');
+    return;
+  }
+  if (!password) {
+    showInputError('login-password', errorEl, 'Please enter your password.');
     return;
   }
 
-  // Find user with matching identifier and password
   var users     = getUsers();
   var foundUser = null;
 
@@ -131,8 +254,8 @@ function loginUser() {
   }
 
   if (!foundUser) {
-    errorEl.style.display = 'block';
-    errorEl.textContent   = 'Incorrect email/phone or password.';
+    showInputError('login-identifier', errorEl, 'Incorrect email/phone or password.');
+    showInputError('login-password', errorEl, 'Incorrect email/phone or password.');
     return;
   }
 
@@ -170,25 +293,22 @@ function reloadAllTrackers() {
   loadCycle();
 }
 
-// ---- Update the header to show logged in or logged out state ----
+// ---- Update the navbar to show logged in / logged out state ----
 function updateAuthUI(user) {
-  var authBtn   = document.getElementById('auth-btn');
-  var userBadge = document.getElementById('user-badge');
-  var userName  = document.getElementById('user-name');
-  var userAvatar = document.getElementById('user-avatar');
+  var authBtn   = document.getElementById('nav-auth-btn');
+  var userBadge = document.getElementById('nav-user-badge');
+  var navAvatar = document.getElementById('nav-avatar');
 
   if (user) {
-    // Logged in — show user badge, hide sign in button
-    authBtn.style.display   = 'none';
-    userBadge.style.display = 'flex';
-    userName.textContent    = user.name;
-    // Avatar shows first letter of name
-    userAvatar.textContent  = user.name.charAt(0).toUpperCase();
+    if (authBtn)   authBtn.style.display   = 'none';
+    if (userBadge) userBadge.style.display = 'flex';
+    if (navAvatar) navAvatar.textContent   = user.name.charAt(0).toUpperCase();
   } else {
-    // Logged out — show sign in button, hide user badge
-    authBtn.style.display   = 'block';
-    userBadge.style.display = 'none';
+    if (authBtn)   authBtn.style.display   = 'flex';
+    if (userBadge) userBadge.style.display = 'none';
   }
+  // Also update the settings sheet
+  updateSheetAuthUI(user);
 }
 
 // ---- Toggle password visibility ----
@@ -202,6 +322,13 @@ function togglePassword(inputId, btn) {
     btn.textContent = '👁';
   }
 }
+
+// Clear red border as soon as user starts correcting a field
+['login-identifier','login-password','signup-name','signup-identifier','signup-password']
+  .forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function() { el.classList.remove('input-error'); });
+  });
 
 // ---- Close overlay when clicking outside the box ----
 document.getElementById('auth-overlay').addEventListener('click', function(e) {
@@ -227,6 +354,90 @@ function initAuth() {
 
 initAuth();
 
+// ============================================================
+// SETTINGS BOTTOM SHEET
+// ============================================================
+
+function openSettings() {
+  document.getElementById('settings-overlay').classList.add('open');
+  document.getElementById('settings-sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Sync toggle state with current theme
+  var isDark   = document.body.classList.contains('dark');
+  var toggle   = document.getElementById('sheet-toggle');
+  var icon     = document.getElementById('sheet-theme-icon');
+  var label    = document.getElementById('sheet-theme-label');
+  if (toggle) toggle.classList.toggle('on', isDark);
+  if (icon)   icon.textContent  = isDark ? 'sun_max' : 'moon';
+  if (label)  label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+}
+
+function closeSettings() {
+  document.getElementById('settings-overlay').classList.remove('open');
+  document.getElementById('settings-sheet').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function toggleThemeFromSheet() {
+  document.body.classList.toggle('dark');
+  var isDark = document.body.classList.contains('dark');
+
+  // Update toggle
+  var toggle = document.getElementById('sheet-toggle');
+  var icon   = document.getElementById('sheet-theme-icon');
+  var label  = document.getElementById('sheet-theme-label');
+  if (toggle) toggle.classList.toggle('on', isDark);
+  if (icon)   icon.textContent  = isDark ? 'sun_max' : 'moon';
+  if (label)  label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+
+  // Also update navbar icon if it exists
+  var navIcon = document.getElementById('navbar-theme-icon');
+  if (navIcon) navIcon.textContent = isDark ? 'sun_max' : 'moon';
+
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+function openAuthFromSheet(tab) {
+  closeSettings();
+  setTimeout(function() {
+    showAuthOverlay(tab);
+  }, 300);
+}
+
+function logoutFromSheet() {
+  closeSettings();
+  setTimeout(function() {
+    logoutUser();
+  }, 300);
+}
+
+// Update sheet UI when auth state changes
+function updateSheetAuthUI(user) {
+  var sheetUser      = document.getElementById('sheet-user');
+  var sheetUserName  = document.getElementById('sheet-user-name');
+  var sheetUserEmail = document.getElementById('sheet-user-email');
+  var sheetAvatar    = document.getElementById('sheet-user-avatar');
+  var loginRow       = document.getElementById('sheet-login-row');
+  var signupRow      = document.getElementById('sheet-signup-row');
+  var logoutRow      = document.getElementById('sheet-logout-row');
+
+  if (user) {
+    if (sheetUser)      sheetUser.style.display      = 'flex';
+    if (sheetUserName)  sheetUserName.textContent     = user.name;
+    if (sheetUserEmail) sheetUserEmail.textContent    = user.identifier;
+    if (sheetAvatar)    sheetAvatar.textContent       = user.name.charAt(0).toUpperCase();
+    if (loginRow)       loginRow.style.display        = 'none';
+    if (signupRow)      signupRow.style.display       = 'none';
+    if (logoutRow)      logoutRow.style.display       = 'flex';
+  } else {
+    if (sheetUser)  sheetUser.style.display  = 'none';
+    if (loginRow)   loginRow.style.display   = 'flex';
+    if (signupRow)  signupRow.style.display  = 'flex';
+    if (logoutRow)  logoutRow.style.display  = 'none';
+  }
+}
+
 function getUserPrefix() {
   var user = getCurrentUser();
   if (user && user.id) {
@@ -251,7 +462,6 @@ function userRemove(key) {
 }
 
 // ===== DATE =====
-var dateEl = document.getElementById('today-date');
 var today  = new Date();
 var dateOptions = {
   weekday: 'long',
@@ -259,8 +469,15 @@ var dateOptions = {
   month:   'long',
   day:     'numeric'
 };
-dateEl.textContent = today.toLocaleDateString('en-US', dateOptions);
-
+var dateEl = document.getElementById('today-date');
+if (dateEl) {
+  dateEl.textContent = today.toLocaleDateString('en-US', dateOptions);
+}
+// Also update panel date
+var panelDateEl = document.getElementById('panel-date');
+if (panelDateEl) {
+  panelDateEl.textContent = today.toLocaleDateString('en-US', dateOptions);
+}
 
 // ===== QUOTES =====
 var quotes = [
@@ -279,20 +496,6 @@ var dayOfYear   = Math.floor(diff / 86400000);
 document.getElementById('quote-text').textContent = quotes[dayOfYear % quotes.length];
 
 
-// ===== DARK MODE =====
-var themeBtn = document.getElementById('theme-btn');
-if (localStorage.getItem('theme') === 'dark') {
-  document.body.classList.add('dark');
-  themeBtn.textContent = 'Light Mode';
-}
-themeBtn.addEventListener('click', function() {
-  document.body.classList.toggle('dark');
-  var isDark = document.body.classList.contains('dark');
-  themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
-});
-
-
 // ===== DAILY GOALS =====
 var goals = [];
 
@@ -307,9 +510,22 @@ function updateProgress() {
     if (goals[i].checked === true) checked++;
   }
   var percentage = total > 0 ? (checked / total) * 100 : 0;
-  document.getElementById('goals-progress').style.width = percentage + '%';
-  document.getElementById('goals-label').textContent =
-    total === 0 ? 'Add your first goal above' : checked + ' of ' + total + ' done';
+
+  // Thin progress bar
+  var bar = document.getElementById('goals-progress');
+  if (bar) bar.style.width = percentage + '%';
+
+  // Pill label "3 of 5"
+  var label = document.getElementById('goals-hero-label');
+  if (label) {
+    label.textContent = total === 0
+      ? 'No goals yet'
+      : checked + ' of ' + total;
+  }
+
+  // Count badge
+  var badge = document.getElementById('goals-count-badge');
+  if (badge) badge.textContent = total;
 }
 
 function renderGoals() {
@@ -458,7 +674,15 @@ document.getElementById('add-goal-btn').addEventListener('click', addGoal);
 document.getElementById('new-goal-input').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') addGoal();
 });
-loadGoals();
+
+setTimeout(function() {
+  loadGoals();
+  loadWater();
+  loadDiet();
+  loadWorkout();
+  loadCycle();
+  navigateTo('goals');
+}, 300);
 
 
 // ===== WATER TRACKER =====
@@ -506,21 +730,71 @@ function removeWater(amount) {
   saveWater();
   renderWater();
 }
-
 function renderWater() {
   var percent = Math.round((waterMl / waterGoal) * 100);
-  document.getElementById('bottle-fill').style.height = percent + '%';
-  document.getElementById('bottle-percent').textContent = percent + '%';
-  document.getElementById('water-drunk').textContent = waterMl + ' ml';
+
+  // Bottle fill
+  var fill = document.getElementById('bottle-fill');
+  if (fill) fill.style.height = percent + '%';
+
+  // Bottle percent text
+  var pct = document.getElementById('bottle-percent');
+  if (pct) pct.textContent = percent + '%';
+
+  // Hero big number
+  var heroMl = document.getElementById('water-hero-ml');
+  if (heroMl) heroMl.textContent = waterMl;
+
+  // Hero bar
+  var heroBar = document.getElementById('water-hero-bar');
+  if (heroBar) heroBar.style.width = percent + '%';
+
+  // Message
   var msgIndex;
   if (percent === 0)       msgIndex = 0;
   else if (percent <= 25)  msgIndex = 1;
   else if (percent <= 50)  msgIndex = 2;
-  else if (percent === 51) msgIndex = 3;
+  else if (percent <= 51)  msgIndex = 3;
   else if (percent <= 75)  msgIndex = 4;
   else if (percent < 100)  msgIndex = 5;
   else                     msgIndex = 6;
-  document.getElementById('water-msg').textContent = waterMessages[msgIndex];
+
+  if (msgIndex < 0) msgIndex = 0;
+  if (msgIndex > waterMessages.length - 1) msgIndex = waterMessages.length - 1;
+
+  var msgEl = document.getElementById('water-msg');
+  if (msgEl) msgEl.textContent = waterMessages[msgIndex];
+
+  // Bottle border color when full
+  var bottle = document.querySelector('.bottle');
+  var cap    = document.querySelector('.bottle-cap');
+  if (percent >= 100) {
+    if (bottle) bottle.style.borderColor = '#3A9FD8';
+    if (cap)    cap.style.background     = '#3A9FD8';
+  } else {
+    if (bottle) bottle.style.borderColor = '';
+    if (cap)    cap.style.background     = '';
+  }
+}
+  var percent = Math.round((waterMl / waterGoal) * 100);
+  document.getElementById('bottle-fill').style.height = percent + '%';
+  document.getElementById('bottle-percent').textContent = percent + '%';
+
+  // Update hero banner
+  var heroMl  = document.getElementById('water-hero-ml');
+  var heroBar = document.getElementById('water-hero-bar');
+  if (heroMl)  heroMl.textContent  = waterMl;
+  if (heroBar) heroBar.style.width = percent + '%';
+  var msgIndex;
+  if (percent === 0)       msgIndex = 0;
+  else if (percent <= 25)  msgIndex = 1;
+  else if (percent <= 50)  msgIndex = 2;
+  else if (percent <= 60)  msgIndex = 3;
+  else if (percent <= 75)  msgIndex = 4;
+  else if (percent < 100)  msgIndex = 5;
+  else                     msgIndex = 6;
+  var msgEl = document.getElementById('water-msg');
+  if (msgEl) msgEl.textContent = waterMessages[msgIndex];
   var bottle = document.querySelector('.bottle');
   var cap    = document.querySelector('.bottle-cap');
   if (percent >= 100) {
@@ -530,7 +804,7 @@ function renderWater() {
     bottle.style.borderColor = '';
     cap.style.background     = '';
   }
-}
+
 loadWater();
 
 
@@ -766,7 +1040,10 @@ function renderPastLog() {
     header.className = 'past-day-header';
     header.innerHTML =
       '<span>' + dayLabel + mealEmoji + '</span>' +
-      '<span class="past-day-badge">' + entry.count + '/' + totalMeals + ' meals</span>';
+      '<div style="display:flex;align-items:center;gap:8px">' +
+        '<span class="past-day-badge">' + entry.count + '/' + totalMeals + ' meals</span>' +
+        '<span class="past-chevron">›</span>' +
+      '</div>';
     var body          = document.createElement('div');
     body.className     = 'past-day-body';
     body.style.display = 'none';
@@ -799,7 +1076,10 @@ function renderPastLog() {
     header.addEventListener('click', (function(h) {
       return function() {
         var b = h.nextSibling;
-        b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        var isOpen = b.style.display !== 'none';
+        b.style.display = isOpen ? 'none' : 'block';
+        var chevron = h.querySelector('.past-chevron');
+        if (chevron) chevron.style.transform = isOpen ? '' : 'rotate(90deg)';
       };
     })(header));
     entryEl.appendChild(header);
@@ -1264,7 +1544,10 @@ function renderPastWorkouts() {
     header.innerHTML =
       '<span>' + dayLabel + emoji +
       '<span style="font-size:11px;color:#A090C0">' + calStr + '</span></span>' +
-      '<span class="past-workout-badge">' + entry.count + ' logged</span>';
+      '<div style="display:flex;align-items:center;gap:8px">' +
+        '<span class="past-workout-badge">' + entry.count + ' logged</span>' +
+        '<span class="past-chevron">›</span>' +
+      '</div>';
     var body          = document.createElement('div');
     body.className     = 'past-workout-body';
     body.style.display = 'none';
@@ -1311,7 +1594,10 @@ function renderPastWorkouts() {
     header.addEventListener('click', (function(h) {
       return function() {
         var b = h.nextSibling;
-        b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        var isOpen = b.style.display !== 'none';
+        b.style.display = isOpen ? 'none' : 'block';
+        var chevron = h.querySelector('.past-chevron');
+        if (chevron) chevron.style.transform = isOpen ? '' : 'rotate(90deg)';
       };
     })(header));
     entryEl.appendChild(header);
@@ -1530,6 +1816,8 @@ function saveCycle() {
 function showCycleSetup() {
   document.getElementById('cycle-setup').style.display = 'block';
   document.getElementById('cycle-main').style.display  = 'none';
+  var hero = document.getElementById('cycle-hero');
+  if (hero) hero.style.display = 'none';
   if (cycleData.lastPeriodDate) {
     document.getElementById('setup-last-date').value = cycleData.lastPeriodDate;
   }
@@ -1542,6 +1830,8 @@ function showCycleSetup() {
 function showCycleMain() {
   document.getElementById('cycle-setup').style.display = 'none';
   document.getElementById('cycle-main').style.display  = 'block';
+  var hero = document.getElementById('cycle-hero');
+  if (hero) hero.style.display = 'flex';
   renderCycleMain();
 }
 

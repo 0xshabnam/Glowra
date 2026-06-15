@@ -1,2716 +1,1775 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
-* {
-  margin: 0;           
-  padding: 0;          
-  box-sizing: border-box; 
-}
+/* ============================================================
+   RESET & VARIABLES
+============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  
-  --pink:        #E8547A;   
-  --pink-light:  #FFF0F4;   
-  --pink-mid:    #FFD6E4;  
-  --pink-dark:   #B8325A;  
+  --pink:        #E8547A;
+  --pink-light:  #FFF0F4;
+  --pink-mid:    #FFD6E4;
+  --pink-dark:   #C03060;
 
-  --text:        #1A1A2E;   
-  --text-mid:    #6B7280;   
-  --text-light:  #9CA3AF;   
+  --blue:        #3A9FD8;
+  --green:       #3E9A70;
+  --purple:      #7050C8;
+  --lavender:    #9040E8;
 
-  /* Background and surface colors */
-  --bg:          #F8F9FC;   /* Page background — very light grey-white */
-  --card:        #FFFFFF;   /* Card background — pure white */
-  --border:      #F0F1F6;   /* Card borders — very subtle light grey */
+  --text:        #18182A;
+  --text-mid:    #5C6374;
+  --text-light:  #9BA3B0;
+  --bg:          #F7F7FB;
+  --card:        #FFFFFF;
+  --border:      rgba(0,0,0,0.07);
 
-  /* Shadows */
-  --shadow:      0 2px 16px rgba(0,0,0,0.06);          /* Default card shadow */
-  --shadow-hover: 0 8px 32px rgba(232,84,122,0.12);    /* Pink shadow when hovering a card */
-
-  /* Border radius (how rounded corners are) */
-  --radius:    20px;   /* Large radius — used on main cards */
-  --radius-sm: 12px;   /* Small radius — used on inner elements like inputs */
+  --shadow-sm:   0 1px 6px rgba(0,0,0,0.05);
+  --shadow-md:   0 4px 20px rgba(0,0,0,0.07);
+  --radius:      20px;
+  --radius-sm:   12px;
 }
-
 
 body.dark {
-  --text:        #F0F0F8;   /* Light text on dark background */
-  --text-mid:    #A0A8B8;   /* Muted light text */
-  --text-light:  #6B7280;   /* Very muted text */
-  --bg:          #0F0F18;   /* Very dark navy background */
-  --card:        #1A1A2E;   /* Slightly lighter dark — card surfaces */
-  --border:      #2A2A42;   /* Subtle dark border */
-  --shadow:      0 2px 16px rgba(0,0,0,0.3);
-  --shadow-hover: 0 8px 32px rgba(232,84,122,0.2);
+  --text:        #EEEEF8;
+  --text-mid:    #9098AA;
+  --text-light:  #606878;
+  --bg:          #10101C;
+  --card:        #1A1A2C;
+  --border:      rgba(255,255,255,0.08);
+  --shadow-sm:   0 1px 8px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 24px rgba(0,0,0,0.4);
 }
-
-
-body {
-  font-family: 'DM Sans', sans-serif;  /* Default font for all text */
-  background: var(--bg);               /* Page background color */
-  color: var(--text);                  /* Default text color */
-  min-height: 100vh;                   /* Page is at least full screen height */
-  padding: 32px 40px;                  /* Space around the edges — top/bottom 32px, left/right 40px */
-  transition: background 0.3s, color 0.3s; /* Smooth animation when switching dark/light mode */
-}
-
-
-header {
-  display: flex;                   /* Put children side by side */
-  justify-content: space-between;  /* Push title left, button right */
-  align-items: flex-start;         /* Align to the top */
-  margin-bottom: 32px;             /* Space below the header */
-}
-
-
-header h1 {
-  font-family: 'Playfair Display', serif; 
-  font-size: 60px;                        
-  font-weight: 700;                       
-  color: var(--text);                     
-  line-height: 1;                       
-  letter-spacing: -2px;                   
-}
-
-header h1 span {
-  color: var(--pink); 
-  font-style: italic; 
-}
-
-.date {
-  font-size: 14px;
-  color: var(--text-light);  
-  margin-top: 6px;
-}
-
-.theme-btn {
-  background: var(--card);           
-  color: var(--text-mid);            
-  border: 1.5px solid var(--border); 
-  padding: 10px 20px;                
-  border-radius: 100px;              
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;                   
-  transition: all 0.2s;              
-  font-family: 'DM Sans', sans-serif;
-  white-space: nowrap;               
-  margin-top: 4px;
-  box-shadow: var(--shadow);
-}
-
-.theme-btn:hover {
-  background: var(--pink);   
-  color: white;               
-  border-color: var(--pink);
-}
-
-#quote-card {
-  background: linear-gradient(135deg, var(--pink) 0%, #F472A0 100%);
-  border: none;                    
-  border-radius: var(--radius);    
-  padding: 28px 32px;
-  margin-bottom: 28px;
-  box-shadow: 0 8px 32px rgba(232,84,122,0.25); 
-}
-
-body.dark #quote-card {
-  background: linear-gradient(135deg, #8B2050 0%, #6B1840 100%);
-}
-
-.quote-text {
-  font-family: 'Playfair Display', serif; 
-  font-size: 24px;
-  color: white;          
-  font-style: italic;      
-  font-weight: 600;
-}
-
-.card {
-  background: var(--card);             
-  border: 1.5px solid var(--border);  
-  border-radius: var(--radius);        
-  padding: 28px;                       
-  transition: all 0.3s;              
-  box-shadow: var(--shadow);          
-}
-
-/* When you hover over any card — it lifts up */
-.card:hover {
-  transform: translateY(-4px);         
-  box-shadow: var(--shadow-hover);     
-  border-color: var(--pink-mid);       
-}
-
-/* All card headings (Daily Goals, Water Tracker etc) */
-.card h2 {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 20px;      
-  letter-spacing: -0.3px;
-}
-
-
-.grid {
-  display: grid;                        
-  grid-template-columns: 1fr;           
-  gap: 24px;                          
-}
-
-/* On small screens (phones) — same layout, just adjust padding */
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr; 
-  }
-  header {
-    flex-direction: column; 
-    gap: 14px;
-  }
-  header h1 {
-    font-size: 32px; 
-  }
-  body {
-    padding: 20px 16px; 
-  }
-}
-
 
 /* ============================================================
-   10. DAILY GOALS
-   The checklist with custom pink circle checkboxes,
-   a progress bar, and add/edit/delete functionality.
+   FRAMEWORK7 RESETS
 ============================================================ */
-
-/* The list container — removes default bullet points */
-.goals-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column; /* Stack goals vertically */
-  gap: 8px;               /* Space between each goal */
-  margin-bottom: 16px;
-}
-
-/* Each individual goal row */
-.goal-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;              /* Space between checkbox, text, and action buttons */
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  transition: background 0.2s;
-  cursor: pointer;
-}
-
-/* Light pink background when hovering a goal */
-.goal-item:hover {
-  background: var(--pink-light);
-}
-
-body.dark .goal-item:hover {
-  background: rgba(232,84,122,0.08); /* Dark mode hover — subtle pink tint */
-}
-
-/* Hide the default ugly browser checkbox */
-.goal-item input[type="checkbox"] {
-  display: none;
-}
-
-/* Our custom round checkbox circle */
-.checkmark {
-  width: 26px;
-  height: 26px;
-  min-width: 26px;         /* Prevents it from shrinking */
-  border-radius: 50%;      /* Perfect circle */
-  border: 2px solid var(--pink-mid);
-  background: transparent;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-/* When the goal is checked — fill the circle pink */
-.checkmark.checked {
-  background: var(--pink);
-  border-color: var(--pink);
-}
-
-/* The tick mark inside the checked circle */
-/* ::after creates a fake element — no extra HTML needed */
-.checkmark.checked::after {
-  content: '✓';
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-/* Goal text — takes up remaining space */
-.goal-text {
-  font-size: 15px;
-  flex: 1;                 /* Takes all available space */
-  transition: all 0.2s;
-  word-break: break-word;  /* Long words wrap instead of overflowing */
-  color: var(--text);
-}
-
-/* Strikethrough text when goal is completed */
-.goal-text.done {
-  text-decoration: line-through;
-  color: var(--text-light);
-}
-
-/* Input that appears when editing a goal inline */
-.goal-edit-input {
-  font-size: 15px;
-  flex: 1;
-  border: 1.5px solid var(--pink-mid);
-  border-radius: 8px;
-  padding: 6px 10px;
-  background: var(--card);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-}
-
-/* Edit and Delete buttons — hidden by default, show on hover */
-.goal-actions {
-  display: flex;
-  gap: 4px;
-  opacity: 0;              /* Invisible by default */
-  transition: opacity 0.2s;
-}
-
-/* Show the edit/delete buttons when hovering the goal */
-.goal-item:hover .goal-actions {
-  opacity: 1;
-}
-
-/* Individual edit/delete button style */
-.goal-action-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.2s;
-  color: var(--text-mid);
-  font-family: 'DM Sans', sans-serif;
-}
-
-.goal-action-btn:hover {
-  background: var(--pink-light);
-  color: var(--pink);
-}
-
-/* Save button that appears while editing a goal */
-.goal-save-btn {
-  background: var(--pink);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-}
-
-/* Row with the text input + Add button at the bottom */
-.add-goal-wrap {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-/* The "Add your own goal..." text input */
-.goal-input {
-  flex: 1;                 /* Takes all space except the button */
-  padding: 12px 16px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border 0.2s;
-}
-
-/* Pink border when the input is focused (clicked) */
-.goal-input:focus {
-  border-color: var(--pink);
-}
-
-/* The "+ Add" button */
-.add-goal-btn {
-  background: var(--pink);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-
-.add-goal-btn:hover {
-  background: var(--pink-dark);
-}
-
-/* Message shown when no goals exist yet */
-.empty-msg {
-  font-size: 14px;
-  color: var(--text-light);
-  text-align: center;
-  padding: 16px 0;
-}
-
-/* Progress bar track (the grey background) */
-.progress-wrap {
-  background: var(--pink-light);
-  border-radius: 100px;    /* Fully rounded pill shape */
-  height: 6px;
-  margin-bottom: 8px;
-  overflow: hidden;        /* Prevents the fill from going outside the track */
-}
-
-body.dark .progress-wrap {
-  background: rgba(232,84,122,0.15);
-}
-
-/* Progress bar fill (the pink part that grows) */
-.progress-bar {
+html, body, #app, .view, .view-main, .page {
   height: 100%;
-  border-radius: 100px;
-  background: linear-gradient(90deg, var(--pink), #F472A0);
-  width: 0%;               /* Starts empty — JavaScript updates this */
-  transition: width 0.4s ease; /* Smooth fill animation */
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  transition: background 0.3s, color 0.3s;
 }
 
-/* "3 of 6 done" text below the progress bar */
-.progress-label {
-  font-size: 13px;
-  color: var(--text-light);
-  margin-bottom: 16px;
-  font-weight: 500;
-}
-
+.page-content { background: var(--bg) !important; }
 
 /* ============================================================
-   11. WATER TRACKER
-   A vertical bottle that fills up as you log water.
-   Uses absolute positioning to make water rise from the bottom.
+   NAVBAR
 ============================================================ */
-
-/* Wrapper that centers the bottle and buttons side by side */
-.water-layout {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  margin-bottom: 20px;
+.glowra-navbar .navbar-bg {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
 
-/* Wrapper for the bottle + cap */
-.bottle-wrap {
-  display: flex;
-  flex-direction: column; /* Stack cap on top of bottle */
-  align-items: center;
-}
-
-/* The small cap on top of the bottle */
-.bottle-cap {
-  width: 28px;
-  height: 14px;
-  background: #B8DCFF;
-  border-radius: 6px 6px 0 0; /* Rounded only on top */
-  margin-bottom: -2px;          /* Overlaps slightly with bottle top */
-  order: -1;                    /* Forces it to appear above the bottle */
-  transition: background 0.5s;
-}
-
-body.dark .bottle-cap {
-  background: #2D4A6A;
-}
-
-/* The main bottle body */
-.bottle {
-  width: 80px;
-  height: 200px;
-  border: 2.5px solid #B8DCFF;
-  border-radius: 14px 14px 24px 24px; /* Slightly more rounded at the bottom */
-  overflow: hidden;         /* Water fill stays inside the bottle */
-  position: relative;       /* Needed so bottle-fill can use absolute positioning */
-  background: var(--card);
-  transition: border-color 0.5s;
-}
-
-body.dark .bottle {
-  background: #0F1A2A;
-  border-color: #2D4A6A;
-}
-
-/* The blue water fill inside the bottle */
-.bottle-fill {
-  position: absolute;      /* Positioned relative to the bottle */
-  bottom: 0;               /* Sticks to the bottom of the bottle */
-  left: 0;
-  width: 100%;
-  height: 0%;              /* Starts empty — JavaScript changes this to a percentage */
-  background: linear-gradient(180deg, #7EC8F0, #3A9FD8);
-  border-radius: 0 0 22px 22px;
-  transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* cubic-bezier creates a slight bounce effect when water rises */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* The wave effect on top of the water */
-/* ::before creates a fake oval — no extra HTML needed */
-.bottle-fill::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -10px;
-  width: 120%;              /* Wider than the bottle so it extends past edges */
-  height: 14px;
-  background: #5BB8E8;
-  border-radius: 50%;       /* Oval shape */
-  animation: wave 2s infinite ease-in-out; /* Continuous loop animation */
-}
-
-/* Keyframes define what the wave animation actually does */
-@keyframes wave {
-  0%   { transform: translateX(0) scaleY(1); }      /* Start position */
-  50%  { transform: translateX(-6px) scaleY(1.2); } /* Move left and stretch */
-  100% { transform: translateX(0) scaleY(1); }      /* Back to start */
-}
-
-/* Percentage text shown inside the bottle */
-.bottle-percent {
-  font-size: 12px;
-  font-weight: 700;
-  color: white;
-  position: relative;
-  z-index: 1;               /* Makes sure text appears above the wave */
-  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
-}
-
-/* Stack of +250ml, +350ml, +500ml, -250ml buttons */
-.cup-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cup-label {
-  font-size: 11px;
-  color: var(--text-light);
-  text-align: center;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 2px;
-}
-
-/* Each +amount button */
-.cup-btn {
-  background: #EBF6FF;
-  color: #3A7FB5;
-  border: 1.5px solid #B8DCFF;
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.cup-btn:hover {
-  background: #3A9FD8;
-  color: white;
-  border-color: #3A9FD8;
-  transform: scale(1.04); /* Slight zoom on hover */
-}
-
-/* The pink minus button to remove water */
-.remove-btn {
-  background: var(--pink-light);
-  color: var(--pink);
-  border-color: var(--pink-mid);
-  margin-top: 4px;
-}
-
-.remove-btn:hover {
-  background: var(--pink);
-  color: white;
-  border-color: var(--pink);
-}
-
-body.dark .cup-btn {
-  background: #0F1A2A;
-  color: #6AABDE;
-  border-color: #2D4A6A;
-}
-
-body.dark .cup-btn:hover {
-  background: #3A9FD8;
-  color: white;
-}
-
-body.dark .remove-btn {
-  background: rgba(232,84,122,0.1);
-  color: #F4A0C0;
-  border-color: rgba(232,84,122,0.3);
-}
-
-/* "1000 ml of 3000ml goal" row */
-.water-info {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-/* The big number showing ml consumed */
-.water-info span:first-child {
+.navbar-logo {
+  font-family: 'Playfair Display', serif;
   font-size: 28px;
   font-weight: 700;
-  color: #3A9FD8;
+  letter-spacing: -0.5px;
 }
 
-body.dark .water-info span:first-child {
-  color: #6AABDE;
+.logo-glow {
+  color: var(--text) !important;
+  font-weight: 800;
 }
 
-.water-goal-text {
-  font-size: 13px;
-  color: var(--text-light);
+.logo-ra {
+  color: var(--pink) !important;
+  font-style: italic;
 }
 
-/* Message like "Stay hydrated bestie!" */
-.water-msg {
-  font-size: 14px;
-  color: #5BA4D4;
-  text-align: center;
-  transition: all 0.3s;
-  font-weight: 500;
+.logo-sparkle {
+  font-size: 20px;
+  margin-left: 2px;
+  font-style: normal;
+  vertical-align: middle;
 }
 
+.navbar-logo span { color: var(--pink); font-style: italic; }
 
-/* ============================================================
-   12. DIET TRACKER
-   Meal rows with expandable food lists, streak counter,
-   past log, and weekly bar chart.
-============================================================ */
-
-/* Top row with streak box and meals done box */
-.diet-top-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-/* Each stat box in the top row */
-.diet-streak-box,
-.diet-done-box {
-  flex: 1;                  /* Equal width */
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;          /* Allows the label to wrap to a new line */
-}
-
-/* The big streak number */
-.diet-streak-num {
-  font-size: 32px;
-  font-weight: 700;
-  color: #E07830;           /* Orange for fire/streak */
-  line-height: 1;
-}
-
-.diet-streak-fire {
-  font-size: 26px;
-  line-height: 1;
-}
-
-/* "day streak" and "meals today" labels */
-.diet-streak-lbl,
-.diet-done-lbl {
-  font-size: 12px;
-  color: var(--text-light);
-  width: 100%;              /* Forces it onto its own line */
-  margin-top: 2px;
-  font-weight: 500;
-}
-
-/* The big meals done number */
-.diet-done-box span:first-child {
-  font-size: 32px;
-  font-weight: 700;
-  color: #5BAD8F;           /* Green for meals */
-  line-height: 1;
-}
-
-/* The "/4" part next to the number */
-.diet-done-total {
-  font-size: 18px;
-  color: var(--text-light);
-  font-weight: 600;
-}
-
-/* Container for all 4 meal rows */
-.meal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-/* Each meal row (Breakfast, Lunch, Snack, Dinner) */
-.meal-row {
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border);
-  background: var(--bg);
-  overflow: hidden;         /* Expanded food list stays inside rounded corners */
-  transition: all 0.2s;
-}
-
-/* Green border on hover */
-.meal-row:hover {
-  border-color: #5BAD8F;
-}
-
-/* Green background when meal is ticked */
-.meal-row.ticked {
-  background: #F0FBF6;
-  border-color: #5BAD8F;
-}
-
-body.dark .meal-row {
-  background: rgba(255,255,255,0.03);
-}
-
-body.dark .meal-row.ticked {
-  background: rgba(91,173,143,0.1);
-  border-color: #5BAD8F;
-}
-
-/* Top part of each meal row — always visible */
-.meal-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-}
-
-/* Left side — checkbox + meal name + time */
-.meal-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-/* Right side — expand button */
-.meal-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Custom round checkbox for each meal */
-.meal-check {
-  width: 26px;
-  height: 26px;
-  min-width: 26px;
-  border-radius: 50%;
-  border: 2px solid #A8D5BC;
-  background: transparent;
+.nav-icon-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+  color: var(--text-mid);
 }
 
-/* Green check when meal is ticked */
-.meal-check.checked {
-  background: #5BAD8F;
-  border-color: #5BAD8F;
-}
+.nav-icon-btn:hover { background: var(--bg); }
+.nav-icon-btn .f7-icons { font-size: 22px; }
+.nav-avatar-btn { padding: 4px; }
 
-.meal-check.checked::after {
-  content: '✓';
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.meal-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-/* Meal name like "🌅 Breakfast" */
-.meal-name {
-  font-size: 15px;
-  font-weight: 600;
-  transition: all 0.2s;
-  color: var(--text);
-}
-
-/* Strikethrough meal name when ticked */
-.meal-row.ticked .meal-name {
-  text-decoration: line-through;
-  color: var(--text-light);
-}
-
-/* Time like "7:00 – 9:00 am" */
-.meal-time {
-  font-size: 12px;
-  color: var(--text-light);
-}
-
-/* The + button to expand/collapse food list */
-.meal-expand-btn {
-  background: var(--bg);
-  color: #5BAD8F;
-  border: 1.5px solid var(--border);
+.nav-avatar-circle {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  font-size: 20px;
+  background: linear-gradient(135deg, var(--pink), #F472A0);
+  color: white;
+  font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s;
-  line-height: 1;
-  font-family: 'DM Sans', sans-serif;
 }
-
-.meal-expand-btn:hover {
-  background: #5BAD8F;
-  color: white;
-  border-color: #5BAD8F;
-}
-
-/* When expanded — rotates the + to become × */
-.meal-expand-btn.open {
-  transform: rotate(45deg);
-  background: #5BAD8F;
-  color: white;
-  border-color: #5BAD8F;
-}
-
-/* The expanded section below the meal row — hidden by default */
-.meal-body {
-  padding: 0 16px 16px 16px;
-  border-top: 1px solid var(--border);
-}
-
-/* List of food items inside the expanded meal */
-.food-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 12px 0;
-}
-
-/* Each food item row */
-.food-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-/* The text and green dot before each food item */
-.food-item-text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Green bullet point before each food item text */
-.food-item-text::before {
-  content: '•';
-  color: #5BAD8F;
-  font-size: 20px;
-  line-height: 1;
-}
-
-/* Delete button — hidden until you hover the food item */
-.food-delete-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--pink);
-  padding: 2px 6px;
-  border-radius: 6px;
-  opacity: 0;            /* Invisible by default */
-  transition: opacity 0.2s;
-}
-
-.food-item:hover .food-delete-btn {
-  opacity: 1;            /* Shows on hover */
-}
-
-/* Row with food text input + Add button */
-.food-input-wrap {
-  display: flex;
-  gap: 8px;
-}
-
-/* The food text input */
-.food-input {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--card);
-  color: var(--text);
-  outline: none;
-  transition: border 0.2s;
-}
-
-.food-input:focus {
-  border-color: #5BAD8F; /* Green border when focused */
-}
-
-body.dark .food-input {
-  background: rgba(255,255,255,0.04);
-}
-
-/* The green "+ Add" button */
-.food-add-btn {
-  background: #5BAD8F;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-
-.food-add-btn:hover {
-  background: #3A8A6A;
-}
-
-/* Past days food log section */
-.past-log-wrap {
-  margin-bottom: 20px;
-}
-
-/* Each collapsible past day entry */
-.past-day-entry {
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-
-/* Clickable header of each past day */
-.past-day-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: var(--bg);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s;
-  color: var(--text);
-}
-
-.past-day-header:hover {
-  background: #F0FBF6;
-}
-
-body.dark .past-day-header:hover {
-  background: rgba(91,173,143,0.08);
-}
-
-/* Green badge showing meals count like "3/4 meals" */
-.past-day-badge {
-  font-size: 12px;
-  background: #E0F5EC;
-  color: #3A8A6A;
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-weight: 700;
-}
-
-body.dark .past-day-badge {
-  background: rgba(91,173,143,0.15);
-  color: #7DD4B0;
-}
-
-/* The expanded body showing food items for that day */
-.past-day-body {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--card);
-}
-
-.past-meal-entry {
-  margin-bottom: 10px;
-}
-
-/* Meal name label like "🌅 Breakfast" */
-.past-meal-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #5BAD8F;
-  margin-bottom: 3px;
-}
-
-/* Food items listed as text */
-.past-meal-foods {
-  font-size: 13px;
-  color: var(--text-mid);
-  line-height: 1.7;
-}
-
-/* Message when no past data exists */
-.no-past-data {
-  font-size: 14px;
-  color: var(--text-light);
-  text-align: center;
-  padding: 16px 0;
-}
-
-/* Section title like "📊 LAST 7 DAYS" */
-.diet-chart-wrap {
-  margin-top: 4px;
-}
-
-.chart-title {
-  font-size: 12px;
-  color: var(--text-light);
-  margin-bottom: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-/* Container for the 7 bars */
-.diet-bars {
-  display: flex;
-  align-items: flex-end; /* Bars grow upward from the bottom */
-  gap: 6px;
-  height: 90px;
-  margin-bottom: 8px;
-}
-
-/* Each bar column (number + bar + label) */
-.diet-bar-col {
-  flex: 1;               /* Equal width columns */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 100%;
-}
-
-/* The actual coloured bar */
-.diet-bar {
-  width: 100%;
-  border-radius: 6px 6px 0 0; /* Rounded only on top */
-  background: linear-gradient(180deg, #7DD4B0, #5BAD8F); /* Green gradient */
-  transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy grow animation */
-  min-height: 3px; /* Always visible even with 0 data */
-}
-
-/* Today's bar is pink instead of green */
-.diet-bar.today-bar {
-  background: linear-gradient(180deg, #F472A0, var(--pink));
-}
-
-/* Small number above each bar like "2/4" */
-.diet-bar-count {
-  font-size: 11px;
-  color: var(--text-light);
-  margin-bottom: 4px;
-  font-weight: 700;
-}
-
-/* Row of day labels below bars */
-.diet-bar-labels {
-  display: flex;
-  gap: 6px;
-}
-
-/* Each day label like "Mon", "Tue" */
-.diet-bar-label {
-  flex: 1;
-  text-align: center;
-  font-size: 11px;
-  color: var(--text-light);
-  font-weight: 500;
-}
-
-/* Today's label is pink and bold */
-.diet-bar-label.today-label {
-  color: var(--pink);
-  font-weight: 700;
-}
-
-
-/* Top row with streak + exercises today */
-.workout-top-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.workout-streak-box,
-.workout-done-box {
-  flex: 1;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-/* Orange streak number */
-.workout-streak-num {
-  font-size: 32px;
-  font-weight: 700;
-  color: #E07830;
-  line-height: 1;
-}
-
-.workout-fire {
-  font-size: 26px;
-}
-
-.workout-streak-lbl,
-.workout-done-lbl {
-  font-size: 12px;
-  color: var(--text-light);
-  width: 100%;
-  margin-top: 2px;
-  font-weight: 500;
-}
-
-/* Purple exercises count */
-.workout-done-num {
-  font-size: 32px;
-  font-weight: 700;
-  color: #7B52D4;
-  line-height: 1;
-}
-
-body.dark .workout-done-num {
-  color: #B49AEA;
-}
-
-/* Gym / Home / Cardio tab buttons */
-.workout-type-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-/* Each tab button */
-.wtype-btn {
-  flex: 1;
-  padding: 10px 8px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text-mid);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-}
-
-.wtype-btn:hover {
-  border-color: #7B52D4;
-  color: #7B52D4;
-}
-
-/* Active/selected tab — filled purple */
-.wtype-btn.active {
-  background: #7B52D4;
-  color: white;
-  border-color: #7B52D4;
-}
-
-body.dark .wtype-btn {
-  background: rgba(255,255,255,0.04);
-}
-
-body.dark .wtype-btn.active {
-  background: #7B52D4;
-}
-
-/* "QUICK ADD" section header */
-.template-wrap {
-  margin-bottom: 16px;
-}
-
-.template-label {
-  font-size: 11px;
-  color: var(--text-light);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
-
-/* Container for all the quick add chips */
-.template-chips {
-  display: flex;
-  flex-wrap: wrap; /* Chips wrap to next line if they don't fit */
-  gap: 6px;
-}
-
-/* Each clickable exercise chip like "Bench Press" */
-.chip {
-  padding: 7px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: 100px; /* Pill shape */
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--bg);
-  color: #7B52D4;
-  transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
-}
-
-.chip:hover {
-  background: #7B52D4;
-  color: white;
-  border-color: #7B52D4;
-}
-
-body.dark .chip {
-  background: rgba(123,82,212,0.08);
-  border-color: rgba(123,82,212,0.2);
-}
-
-/* The add exercise form box */
-.add-exercise-wrap {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Exercise name text input */
-.exercise-input {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--card);
-  color: var(--text);
-  outline: none;
-  transition: border 0.2s;
-}
-
-.exercise-input:focus {
-  border-color: #7B52D4;
-}
-
-body.dark .exercise-input {
-  background: rgba(255,255,255,0.04);
-}
-
-/* Row with Sets input × Reps input + Add button */
-.sets-reps-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Small number inputs for sets and reps */
-.sr-input {
-  width: 72px;
-  padding: 11px 10px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--card);
-  color: var(--text);
-  outline: none;
-  text-align: center;
-  transition: border 0.2s;
-}
-
-.sr-input:focus {
-  border-color: #7B52D4;
-}
-
-body.dark .sr-input {
-  background: rgba(255,255,255,0.04);
-}
-
-/* The × symbol between sets and reps */
-.sr-x {
-  font-size: 14px;
-  color: var(--text-light);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Purple "+ Add" button for exercises */
-.add-exercise-btn {
-  flex: 1;
-  background: #7B52D4;
-  color: white;
-  border: none;
-  padding: 11px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-
-.add-exercise-btn:hover {
-  background: #5A35B0;
-}
-
-/* Row for intensity selector in cardio tab */
-.intensity-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.intensity-btns {
-  display: flex;
-  gap: 6px;
-}
-
-/* Light / Moderate / Intense buttons */
-.intensity-btn {
-  padding: 7px 12px;
-  border: 1.5px solid var(--border);
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--bg);
-  color: var(--text-mid);
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-}
-
-/* Selected intensity button */
-.intensity-btn.active {
-  background: #7B52D4;
-  color: white;
-  border-color: #7B52D4;
-}
-
-/* "Today's workout 🌟" heading above exercise list */
-.exercise-list-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #7B52D4;
-  margin-bottom: 12px;
-}
-
-body.dark .exercise-list-title {
-  color: #B49AEA;
-}
-
-/* Container for today's logged exercises */
-.exercise-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-/* Each logged exercise row */
-.exercise-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  transition: all 0.2s;
-}
-
-.exercise-item:hover {
-  border-color: #7B52D4;
-}
-
-/* Left side — dot + exercise name */
-.exercise-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Purple dot before each exercise name */
-.exercise-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #7B52D4;
-  min-width: 10px;
-}
-
-/* Orange dot for cardio exercises */
-.exercise-dot.cardio-dot {
-  background: #E07830;
-}
-
-.exercise-name {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-/* Badge showing "3 sets × 10 reps" */
-.exercise-badge {
-  font-size: 13px;
-  font-weight: 700;
-  background: rgba(123,82,212,0.1);
-  color: #7B52D4;
-  padding: 4px 12px;
-  border-radius: 100px;
-}
-
-/* Orange badge for cardio like "⏱ 30min" or "🔥 240 kcal" */
-.exercise-badge.cardio-badge {
-  background: rgba(224,120,48,0.1);
-  color: #E07830;
-}
-
-/* Delete button — hidden until hover */
-.exercise-delete-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  color: var(--pink);
-  padding: 3px 6px;
-  border-radius: 6px;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.exercise-item:hover .exercise-delete-btn {
-  opacity: 1;
-}
-
-/* Weekly chart wrapper */
-.workout-chart-wrap {
-  margin-bottom: 20px;
-}
-
-/* Bar chart container */
-.workout-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 90px;
-  margin-bottom: 8px;
-}
-
-.workout-bar-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 100%;
-}
-
-/* Purple bar for workout days */
-.workout-bar {
-  width: 100%;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, #B49AEA, #7B52D4);
-  transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  min-height: 3px;
-}
-
-/* Pink bar for today */
-.workout-bar.today-bar {
-  background: linear-gradient(180deg, #F472A0, var(--pink));
-}
-
-body.dark .workout-bar {
-  background: linear-gradient(180deg, #9A7ACA, #5A35B0);
-}
-
-body.dark .workout-bar.today-bar {
-  background: linear-gradient(180deg, #F472A0, var(--pink));
-}
-
-.workout-bar-count {
-  font-size: 11px;
-  color: var(--text-light);
-  margin-bottom: 4px;
-  font-weight: 700;
-}
-
-.workout-bar-labels {
-  display: flex;
-  gap: 6px;
-}
-
-.workout-bar-label {
-  flex: 1;
-  text-align: center;
-  font-size: 11px;
-  color: var(--text-light);
-  font-weight: 500;
-}
-
-.workout-bar-label.today-label {
-  color: var(--pink);
-  font-weight: 700;
-}
-
-/* Past workouts section */
-.past-workout-wrap {
-  margin-top: 4px;
-}
-
-.past-workout-entry {
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-
-.past-workout-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: var(--bg);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s;
-  color: var(--text);
-}
-
-.past-workout-header:hover {
-  background: rgba(123,82,212,0.06);
-}
-
-/* Purple badge showing "6 logged" */
-.past-workout-badge {
-  font-size: 12px;
-  background: rgba(123,82,212,0.1);
-  color: #7B52D4;
-  padding: 3px 10px;
-  border-radius: 100px;
-  font-weight: 700;
-}
-
-.past-workout-body {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--card);
-}
-
-/* Each exercise row inside the expanded past workout */
-.past-exercise-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-.past-exercise-row:last-child {
-  border-bottom: none;
-}
-
-.past-exercise-name {
-  color: var(--text);
-  font-weight: 500;
-}
-
-/* Purple detail like "3 sets × 10 reps" */
-.past-exercise-detail {
-  font-size: 13px;
-  color: #7B52D4;
-  font-weight: 700;
-}
-
-/* Orange detail for cardio */
-.past-exercise-detail.cardio-detail {
-  color: #E07830;
-}
-
 
 /* ============================================================
-   14. CYCLE TRACKER
-   A two-screen tracker:
-   Screen 1 — Setup (enter last period date + cycle length)
-   Screen 2 — Main (phase pill, stats, calendar, symptoms)
-   
-   Color theme: lavender/purple for the cycle tracker
-   instead of the pink used elsewhere.
+   PAGE CONTENT
 ============================================================ */
-
-/* ---- Setup Screen ---- */
-
-/* Centered hero area with moon emoji at top */
-.cycle-setup-hero {
-  text-align: center;
-  padding: 20px 0 24px;
+.glowra-content {
+  padding-top: 56px !important;
+  padding-bottom: calc(62px + env(safe-area-inset-bottom)) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: var(--bg) !important;
 }
 
-.cycle-setup-emoji {
-  font-size: 52px;
-  margin-bottom: 12px;
-  line-height: 1;
+.section-wrap { padding-bottom: 8px; }
+
+/* ============================================================
+   BOTTOM TABBAR
+============================================================ */
+.glowra-tabbar {
+  --f7-toolbar-height: 60px;
+  background: var(--card) !important;
+  border-top: 1px solid var(--border) !important;
+  box-shadow: 0 -1px 10px rgba(0,0,0,0.05) !important;
 }
 
-.cycle-setup-title {
-  font-size: 18px;
+.glowra-tabbar .toolbar-inner {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+.glowra-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  padding: 8px 4px;
+  transition: color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glowra-tab .f7-icons { font-size: 22px; }
+
+.glowra-tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.glowra-tab-active { color: var(--tab-active, var(--pink)) !important; }
+
+/* ============================================================
+   SECTION HERO BANNERS  — soft pastels, dark text
+============================================================ */
+.section-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 24px 32px;
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 20px;
+}
+
+/* Goals — blush pink */
+.goals-hero {
+  background: linear-gradient(160deg, #FFE8F0 0%, #FFF4F8 100%);
+  box-shadow: 0 4px 20px rgba(232,84,122,0.1);
+  border-bottom: 1px solid #FFD0E0;
+}
+
+body.dark .goals-hero {
+  background: linear-gradient(160deg, #2A0A18 0%, #1E0812 100%);
+  border-bottom-color: #3A1020;
+}
+
+/* Goals ring */
+.hero-ring-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.hero-ring {
+  width: 88px;
+  height: 88px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(232,84,122,0.18);
+  stroke-width: 9;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-pct {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pink);
+}
+
+/* Goals text */
+.hero-text-block { flex: 1; }
+
+.hero-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 5px;
+}
+
+.hero-stat-text {
+  font-size: 17px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 6px;
+  line-height: 1.3;
 }
 
-.cycle-setup-sub {
-  font-size: 13px;
+.hero-date-text {
+  font-size: 12px;
   color: var(--text-light);
-  line-height: 1.6;
-  max-width: 260px;
-  margin: 0 auto;
+  font-weight: 400;
 }
 
-/* The form with all setup fields */
-.cycle-setup-form {
-  display: flex;
+/* Water — pale sky */
+.water-hero {
+  background: linear-gradient(160deg, #E8F5FF 0%, #F5FBFF 100%);
+  box-shadow: 0 4px 20px rgba(58,159,216,0.1);
+  border-bottom: 1px solid #C8E8FF;
   flex-direction: column;
-  gap: 16px;
+  align-items: flex-start;
 }
 
-/* Each field row (label + input) */
-.cycle-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+body.dark .water-hero {
+  background: linear-gradient(160deg, #061828 0%, #081422 100%);
+  border-bottom-color: #0C2A40;
 }
 
-.cycle-field-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-mid);
-}
+.water-hero-stat { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
 
-/* Date picker input for "last period start" */
-.cycle-date-input {
-  padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border 0.2s;
-  width: 100%;
-}
-
-.cycle-date-input:focus {
-  border-color: #C084FC; /* Purple focus color */
-}
-
-body.dark .cycle-date-input {
-  background: rgba(255,255,255,0.05);
-  border-color: rgba(192,132,252,0.3);
-}
-
-/* Row with − number + buttons for period/cycle length */
-.cycle-days-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-/* The − and + circle buttons */
-.cycle-days-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
-}
-
-.cycle-days-btn:hover {
-  background: #C084FC; /* Purple on hover */
-  color: white;
-  border-color: #C084FC;
-}
-
-/* Box showing the current number + "days" */
-.cycle-days-display {
-  flex: 1;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-/* The big number like "28" */
-.cycle-days-num {
-  font-size: 28px;
-  font-weight: 700;
-  color: #C084FC; /* Purple */
+.hero-big-num {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--blue);
   line-height: 1;
+  letter-spacing: -2px;
 }
 
-/* The "days" label next to the number */
-.cycle-days-unit {
-  font-size: 13px;
+body.dark .hero-big-num { color: #6ABCE8; }
+
+.hero-big-unit { font-size: 18px; font-weight: 600; color: var(--text-mid); }
+
+.hero-goal-label { font-size: 13px; color: var(--text-mid); margin-bottom: 16px; }
+
+.hero-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(58,159,216,0.18);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.hero-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3A9FD8, #7BC8F0);
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+
+.hero-msg-text { font-size: 13px; color: var(--text-mid); font-weight: 500; }
+
+/* Diet — soft sage */
+.diet-hero {
+  background: linear-gradient(160deg, #E6F8EE 0%, #F3FBF7 100%);
+  box-shadow: 0 4px 20px rgba(62,154,112,0.1);
+  border-bottom: 1px solid #BDEBD0;
+  justify-content: center;
+}
+
+body.dark .diet-hero {
+  background: linear-gradient(160deg, #061A0E 0%, #081408 100%);
+  border-bottom-color: #0C2A14;
+}
+
+/* Workout — soft violet */
+.workout-hero {
+  background: linear-gradient(160deg, #EDE8FF 0%, #F6F3FF 100%);
+  box-shadow: 0 4px 20px rgba(112,80,200,0.1);
+  border-bottom: 1px solid #D4C8FF;
+  justify-content: center;
+}
+
+body.dark .workout-hero {
+  background: linear-gradient(160deg, #120A28 0%, #0E081E 100%);
+  border-bottom-color: #1E1040;
+}
+
+/* Cycle — soft lavender */
+.cycle-hero {
+  background: linear-gradient(160deg, #F0E8FF 0%, #F8F4FF 100%);
+  box-shadow: 0 4px 20px rgba(144,64,232,0.1);
+  border-bottom: 1px solid #DACFFF;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+body.dark .cycle-hero {
+  background: linear-gradient(160deg, #140828 0%, #100622 100%);
+  border-bottom-color: #200A40;
+}
+
+/* Shared hero stats (Diet, Workout, Cycle) */
+.hero-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero-stat-top { display: flex; align-items: baseline; gap: 4px; }
+
+.hero-stat-num {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.diet-hero    .hero-stat-num { color: var(--green); }
+.workout-hero .hero-stat-num { color: var(--purple); }
+.cycle-hero   .hero-stat-num { color: var(--lavender); }
+
+body.dark .diet-hero    .hero-stat-num { color: #6EC898; }
+body.dark .workout-hero .hero-stat-num { color: #B090F0; }
+body.dark .cycle-hero   .hero-stat-num { color: #C080F8; }
+
+.hero-stat-emoji { font-size: 22px; }
+
+.hero-stat-of {
+  font-size: 20px;
+  font-weight: 600;
   color: var(--text-light);
 }
 
-/* "Start tracking ✨" button */
-.cycle-setup-btn {
-  background: linear-gradient(135deg, #C084FC, #A855F7);
-  color: white;
-  border: none;
+.hero-stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 44px;
+  background: var(--border);
+  border-radius: 1px;
+}
+
+/* Cycle stats (3 items) */
+.cycle-stats-row { gap: 16px; }
+.cycle-stats-row .hero-stat-num { font-size: 26px; }
+
+/* ============================================================
+   QUOTE STRIP
+============================================================ */
+.quote-strip {
+  margin: 0 16px 16px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #FFE8F0, #FFF0F8);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  border: 1px solid #FFD8E8;
+}
+
+body.dark .quote-strip {
+  background: linear-gradient(135deg, #1E0810, #18060C);
+  border-color: #2A0A18;
+}
+
+.quote-strip-text {
+  font-family: 'Playfair Display', serif;
   font-size: 15px;
+  color: var(--pink-dark);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+body.dark .quote-strip-text { color: #F0A0C0; }
+
+/* ============================================================
+   GLOWRA CARD
+============================================================ */
+.glowra-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 0 16px 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-section-title {
+  font-size: 11px;
   font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: opacity 0.2s;
-  margin-top: 4px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
 }
 
-.cycle-setup-btn:hover {
-  opacity: 0.88;
-}
-
-
-/* ---- Main Screen ---- */
-
-/* Phase pill — centered banner showing current phase */
-.phase-pill-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-/* The pill badge itself */
+/* Cycle phase pill (in hero) */
 .phase-pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 10px 20px;
   border-radius: 100px;
-  background: linear-gradient(135deg, #FAF0FF, #FFF0F8);
-  border: 1.5px solid #E9D5FF;
-  transition: all 0.3s;
+  background: var(--card);
+  border: 1.5px solid #DACFFF;
+  box-shadow: var(--shadow-sm);
 }
 
 body.dark .phase-pill {
-  background: rgba(192,132,252,0.1);
-  border-color: rgba(192,132,252,0.25);
-}
-
-/* Phase-specific background colors for the pill */
-.phase-pill.menstrual {
-  background: linear-gradient(135deg, #FFF0F4, #FFE4EC);
-  border-color: #FECDD3;
-}
-
-.phase-pill.follicular {
-  background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
-  border-color: #BAE6FD;
-}
-
-.phase-pill.ovulation {
-  background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
-  border-color: #BBF7D0;
-}
-
-.phase-pill.luteal {
-  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
-  border-color: #FDE68A;
-}
-
-/* Emoji inside the pill */
-.phase-pill-icon {
-  font-size: 24px;
-  line-height: 1;
-}
-
-.phase-pill-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-/* "Follicular phase" name text */
-.phase-pill-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-/* "Day 8" subtitle text */
-.phase-pill-day {
-  font-size: 11px;
-  color: var(--text-light);
-}
-
-/* Three stats row — until period / day of cycle / fertile window */
-.cycle-stats-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-/* Each stat box */
-.cycle-stat-box {
-  flex: 1;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px 10px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-/* Middle stat has purple gradient background */
-.mid-stat {
-  background: linear-gradient(135deg, #FAF0FF, #FFF0F8);
-  border-color: #E9D5FF;
-}
-
-body.dark .mid-stat {
-  background: rgba(192,132,252,0.08);
+  background: rgba(255,255,255,0.06);
   border-color: rgba(192,132,252,0.2);
 }
 
-/* The big number like "12d" or "8" */
-.cycle-stat-num {
-  font-size: 26px;
-  font-weight: 700;
-  color: #A855F7; /* Purple */
-  line-height: 1;
+.phase-pill-icon { font-size: 22px; line-height: 1; }
+.phase-pill-text { display: flex; flex-direction: column; gap: 1px; }
+.phase-pill-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.phase-pill-day { font-size: 11px; color: var(--text-light); }
+
+/* ============================================================
+   GOALS TRACKER
+============================================================ */
+
+.goals-header-card {
+  background: transparent;
+  padding: 50px 20px 8px;
+  margin-bottom: 0px;
 }
 
-/* Label like "until period" */
-.cycle-stat-lbl {
-  font-size: 11px;
-  color: var(--text-light);
-  font-weight: 500;
-}
-
-/* Phase description card — shows text about current phase */
-.phase-desc-card {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  margin-bottom: 20px;
-}
-
-.phase-desc-text {
-  font-size: 13px;
-  color: var(--text-mid);
-  line-height: 1.7;
-}
-
-
-/* ---- Calendar ---- */
-
-.cute-calendar {
-  margin-bottom: 20px;
-}
-
-/* Calendar navigation row — ‹ June 2026 › */
-.cute-cal-nav {
+.goals-header-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-/* The ‹ and › navigation buttons */
-.cute-nav-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: var(--bg);
-  color: #A855F7;
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
-}
-
-.cute-nav-btn:hover {
-  background: #A855F7;
-  color: white;
-  border-color: #A855F7;
-}
-
-/* Month and year centered between nav buttons */
-.cute-cal-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.cute-cal-month {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.cute-cal-year {
-  font-size: 12px;
-  color: var(--text-light);
-  font-weight: 500;
-}
-
-/* Row of day headers — Su Mo Tu We Th Fr Sa */
-.cute-day-headers {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr); /* 7 equal columns */
-  margin-bottom: 6px;
-}
-
-.cute-day-headers span {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-light);
-  padding: 4px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* The actual calendar grid — 7 columns for 7 days */
-.cute-cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-/* Each individual day circle */
-.cute-day {
-  aspect-ratio: 1;   /* Forces perfect square so border-radius 50% = circle */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-  color: var(--text);
-  position: relative; /* Needed for the today dot */
-}
-
-/* Subtle purple hover on calendar days */
-.cute-day:hover:not(.cute-empty) {
-  background: rgba(168,85,247,0.08);
-}
-
-/* Today's date — purple text + dot below */
-.cute-day.cute-today {
-  font-weight: 800;
-  color: #A855F7;
-}
-
-/* Tiny dot below today's number */
-.cute-day.cute-today::after {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #A855F7;
-}
-
-/* Period days — pink glow circle */
-.cute-day.cute-period {
-  background: radial-gradient(circle, #FFB3C6 0%, #FF8FAB 100%);
-  color: white;
-  font-weight: 700;
-  box-shadow: 0 0 12px rgba(255,143,171,0.5); /* Soft pink glow */
-}
-
-/* Predicted period days — dashed pink outline */
-.cute-day.cute-predicted {
-  background: rgba(255,179,198,0.25);
-  color: #E85D8A;
-  box-shadow: 0 0 8px rgba(255,143,171,0.2);
-  border: 1.5px dashed #FFB3C6; /* Dashed border = prediction not confirmed */
-}
-
-/* Ovulation day — green glow circle */
-.cute-day.cute-ovulation {
-  background: radial-gradient(circle, #6EE7B7 0%, #34D399 100%);
-  color: white;
-  font-weight: 700;
-  box-shadow: 0 0 14px rgba(52,211,153,0.5); /* Soft green glow */
-}
-
-/* Fertile window days — dashed green outline */
-.cute-day.cute-fertile {
-  background: rgba(110,231,183,0.2);
-  color: #059669;
-  box-shadow: 0 0 6px rgba(52,211,153,0.15);
-  border: 1.5px dashed #6EE7B7;
-}
-
-/* Dark mode adjustments for calendar day types */
-body.dark .cute-day.cute-period {
-  box-shadow: 0 0 16px rgba(255,143,171,0.4);
-}
-
-body.dark .cute-day.cute-predicted {
-  background: rgba(255,179,198,0.12);
-  color: #FFB3C6;
-}
-
-body.dark .cute-day.cute-ovulation {
-  box-shadow: 0 0 16px rgba(52,211,153,0.4);
-}
-
-body.dark .cute-day.cute-fertile {
-  background: rgba(110,231,183,0.1);
-  color: #6EE7B7;
-}
-
-/* Legend row below calendar */
-.cute-legend {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-  justify-content: center;
-}
-
-.cute-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--text-mid);
-  font-weight: 500;
-}
-
-.cute-legend-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-/* Legend dot colors to match the calendar day types */
-.glow-period {
-  background: radial-gradient(circle, #FFB3C6, #FF8FAB);
-  box-shadow: 0 0 6px rgba(255,143,171,0.6);
-}
-
-.glow-predicted {
-  background: rgba(255,179,198,0.4);
-  border: 1.5px dashed #FFB3C6;
-}
-
-.glow-ovulation {
-  background: radial-gradient(circle, #6EE7B7, #34D399);
-  box-shadow: 0 0 6px rgba(52,211,153,0.6);
-}
-
-.glow-fertile {
-  background: rgba(110,231,183,0.3);
-  border: 1.5px dashed #6EE7B7;
-}
-
-
-/* ---- Symptoms Section ---- */
-
-.symptoms-section {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.symptoms-section-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-mid);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* 2-column grid of symptom chips */
-.symptoms-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
   margin-bottom: 14px;
 }
 
-/* Each symptom button like "🤕 Cramps" */
-.symptom-chip {
-  padding: 9px 12px;
-  border: 1.5px solid var(--border);
-  border-radius: 100px; /* Pill shape */
-  background: var(--card);
-  color: var(--text-mid);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-  text-align: center;
-}
-
-.symptom-chip:hover {
-  border-color: #C084FC;
-  color: #A855F7;
-}
-
-/* When symptom is selected — purple fill */
-.symptom-chip.active {
-  background: linear-gradient(135deg, #FAF0FF, #F5D0FE);
-  border-color: #C084FC;
-  color: #A855F7;
-  font-weight: 700;
-}
-
-body.dark .symptom-chip {
-  background: rgba(255,255,255,0.03);
-}
-
-body.dark .symptom-chip.active {
-  background: rgba(192,132,252,0.12);
-  border-color: #C084FC;
-  color: #C084FC;
-}
-
-/* Flow intensity row */
-.flow-section {
-  margin-bottom: 14px;
-}
-
-.flow-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
-}
-
-/* Three flow buttons — Light / Medium / Heavy */
-.flow-chips {
-  display: flex;
-  gap: 8px;
-}
-
-.flow-chip {
-  flex: 1;
-  padding: 9px 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 100px;
-  background: var(--card);
-  color: var(--text-mid);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-}
-
-/* Selected flow — pink gradient */
-.flow-chip.active {
-  background: linear-gradient(135deg, #FFB3C6, #FF8FAB);
-  color: white;
-  border-color: #FF8FAB;
-}
-
-body.dark .flow-chip {
-  background: rgba(255,255,255,0.03);
-}
-
-/* Purple "Save ✓" button */
-.save-sym-btn {
-  width: 100%;
-  padding: 12px;
-  background: linear-gradient(135deg, #C084FC, #A855F7);
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: opacity 0.2s;
-}
-
-.save-sym-btn:hover {
-  opacity: 0.88;
-}
-
-/* "⚙️ Edit cycle settings" button */
-.edit-cycle-btn {
-  width: 100%;
-  padding: 11px;
-  background: none;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text-light);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-  margin-bottom: 20px;
-}
-
-.edit-cycle-btn:hover {
-  border-color: #C084FC;
-  color: #A855F7;
-}
-
-/* Cycle history section */
-.cycle-history-wrap {
-  margin-top: 4px;
-}
-
-/* Each history row showing a past or predicted period date */
-.cycle-history-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  margin-bottom: 8px;
-  transition: border-color 0.2s;
-}
-
-.cycle-history-item:hover {
-  border-color: #E9D5FF;
-}
-
-/* "🩸 Tuesday, May 1 2026" */
-.cycle-history-date {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.cycle-history-right {
+.goals-header-left {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 3px;
 }
 
-/* "28 day cycle" or "Predicted" */
-.cycle-history-len {
-  font-size: 13px;
-  color: #A855F7;
-  font-weight: 700;
-}
-
-/* Symptoms logged that day */
-.cycle-history-sym {
-  font-size: 11px;
-  color: var(--text-light);
-}
-
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-/* Move theme button to left side — adjust its style */
-.header-left .theme-btn {
-  margin-top: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* "Sign in" button in the header */
-.auth-btn {
-  background: var(--pink);
-  color: white;
-  border: none;
-  padding: 10px 22px;
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-  box-shadow: 0 4px 14px rgba(232,84,122,0.3);
-  white-space: nowrap;
-}
-
-.auth-btn:hover {
-  background: var(--pink-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(232,84,122,0.4);
-}
-
-/* User badge shown when logged in */
-.user-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 100px;
-  padding: 6px 16px 6px 6px;
-  box-shadow: var(--shadow);
-}
-
-/* Circular avatar with first letter of name */
-.user-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), #F472A0);
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* User's name shown next to avatar */
-.user-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* Log out button */
-.logout-btn {
-  background: none;
-  border: none;
-  color: var(--text-light);
-  font-size: 12px;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  transition: color 0.2s;
-  padding: 0;
-}
-
-.logout-btn:hover {
-  color: var(--pink);
-}
-
-
-/* Dark semi-transparent background */
-.auth-overlay {
-  position: fixed;       /* Stays in place even when scrolling */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(15, 15, 24, 0.85); /* Dark overlay */
-  backdrop-filter: blur(8px);          /* Blurs the app behind */
-  z-index: 1000;         /* On top of everything */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;            /* Starts invisible */
-  visibility: hidden;    /* Starts hidden */
-  transition: opacity 0.3s, visibility 0.3s;
-}
-
-/* When overlay is active — fade in */
-.auth-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* The white auth card in the center */
-.auth-box {
-  background: var(--card);
-  border-radius: 24px;
-  padding: 40px 36px;
-  width: 100%;
-  max-width: 420px;
-  margin: 20px;
-  position: relative;
-  transform: translateY(40px); /* Starts slightly below */
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
-}
-
-/* When overlay is active — slide card up to center */
-.auth-overlay.active .auth-box {
-  transform: translateY(0);
-}
-
-/* Close ✕ button in top right corner */
-.auth-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  font-size: 14px;
-  cursor: pointer;
-  color: var(--text-mid);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.auth-close:hover {
-  background: var(--pink);
-  color: white;
-  border-color: var(--pink);
-}
-
-/* Logo area at the top of auth box */
-.auth-logo {
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.auth-logo-icon {
-  font-size: 36px;
-  margin-bottom: 8px;
-  line-height: 1;
-}
-
-.auth-logo-title {
+.goals-greeting {
   font-family: 'Playfair Display', serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -1px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
 }
 
-.auth-logo-title span {
-  color: var(--pink);
-  font-style: italic;
+.goals-date {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-top: 6px;
+  display: inline-block;
+  background: rgba(232,84,122,0.08);
+  backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(232,84,122,0.15);
 }
 
-/* Login / Sign up tab switcher */
-.auth-tabs {
-  display: flex;
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-  padding: 4px;
-  margin-bottom: 24px;
-  gap: 4px;
-}
-
-/* Each tab button */
-.auth-tab {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
+body.dark .goals-date {
+  background: rgba(255,255,255,0.08);
   color: var(--text-light);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'DM Sans', sans-serif;
+  border-color: rgba(255,255,255,0.1);
 }
 
-/* Active tab — white background with shadow */
-.auth-tab.active {
-  background: var(--card);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-/* Each form field */
-.auth-field {
+/* Pill row above goals card */
+.goals-pill-row {
+  padding: 0 16px 8px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
+  align-items: center;
+  justify-content: flex-end;  /* pushes pill to the right */
 }
 
-/* Field label */
-.auth-label {
+.goals-progress-pill {
+  background: var(--pink-light);
+  border-radius: 100px;
+  padding: 3px 10px;          /* smaller padding */
+  font-size: 11px;            /* smaller text */
+  font-weight: 700;
+  color: var(--pink);
+  border: 1px solid var(--pink-mid);
+}
+
+body.dark .goals-progress-pill {
+  background: rgba(232,84,122,0.12);
+  color: #F4A0C0;
+  border-color: rgba(232,84,122,0.2);
+}
+
+.goals-progress-pill {
+  background: var(--pink-light);
+  border-radius: 100px;
+  padding: 5px 14px;
   font-size: 13px;
   font-weight: 600;
+  color: var(--pink);
+  white-space: nowrap;
+  margin-top: 4px;
+  border: 1px solid var(--pink-mid);
+}
+
+body.dark .goals-progress-pill {
+  background: rgba(232,84,122,0.12);
+  color: #F4A0C0;
+  border-color: rgba(232,84,122,0.2);
+}
+
+.goals-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.6;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--pink-light);
+  border-radius: 12px;
+  border-left: 3px solid var(--pink);
+}
+
+body.dark .goals-quote {
+  background: rgba(232,84,122,0.08);
   color: var(--text-mid);
 }
 
-/* Input field */
-.auth-input {
-  padding: 12px 16px;
+/* Main goals card */
+.goals-card {
+  margin: 0 16px 16px !important;
+  padding: 20px !important;
+  overflow: visible !important;
+}
+
+.goals-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.goals-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.goals-count-badge {
+  background: var(--pink-light);
+  color: var(--pink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+body.dark .goals-count-badge {
+  background: rgba(232,84,122,0.15);
+  color: #F4A0C0;
+}
+
+/* Thin progress bar */
+.goals-progress-wrap {
+  height: 4px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.goals-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #E8547A, #F472A0);
+  border-radius: 100px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Empty state */
+.goals-empty {
+  text-align: center;
+  padding: 24px 0 16px;
+}
+
+.goals-empty-icon { font-size: 38px; margin-bottom: 8px; }
+.goals-empty-text { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.goals-empty-sub  { font-size: 13px; color: var(--text-light); }
+
+/* Goals list */
+.goals-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each goal row — swipeable style */
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.goal-item:last-child {
+  border-bottom: none;
+}
+
+.checkmark {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  border: 2px solid #E8C4D0;
+  background: transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.dark .checkmark {
+  border-color: rgba(46,204,143,0.35);
+}
+
+.checkmark.checked {
+  background: #E8547A;
+  border-color: #E8547A;
+  box-shadow: 0 2px 8px rgba(232,84,122,0.4);
+}
+
+.checkmark.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Goal text */
+.goal-text {
+  font-size: 15px;
+  color: var(--text);
+  flex: 1;
+  line-height: 1.4;
+  word-break: break-word;
+  transition: all 0.25s;
+}
+
+.goal-text.done {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+/* Action buttons — pill style on the right */
+.goal-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Edit button — ghost style */
+.goal-action-btn {
+  background: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  color: var(--text-light);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.goal-action-btn:hover {
+  border-color: var(--pink-mid);
+  color: var(--pink);
+  background: var(--pink-light);
+}
+
+/* Delete button — red tint */
+.goal-action-btn.delete-btn {
+  border-color: var(--border);
+  color: var(--text-light);
+}
+
+.goal-action-btn.delete-btn:hover {
+  border-color: #FECACA;
+  color: #EF4444;
+  background: rgba(239,68,68,0.06);
+}
+
+/* Inline edit input */
+.goal-edit-input {
+  font-size: 15px;
+  flex: 1;
+  border: 1.5px solid var(--pink);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: var(--card);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+
+.goal-save-btn {
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  flex-shrink: 0;
+}
+
+/* Add goal row */
+.goals-add-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.goals-add-input {
+  flex: 1;
+  padding: 13px 16px;
   border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
+  border-radius: 14px;
+  font-size: 15px;
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
   outline: none;
-  transition: border 0.2s;
-  width: 100%;
+  transition: border 0.2s, background 0.2s;
 }
 
-.auth-input:focus {
-  border-color: var(--pink);
+.goals-add-input:focus {
+  border-color: #2ECC8F;
+  background: var(--card);
 }
 
-body.dark .auth-input {
-  background: rgba(255,255,255,0.05);
+.goals-add-input::placeholder {
+  color: var(--text-light);
 }
 
-/* Wrapper for password input + show/hide button */
-.auth-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.auth-input-wrap .auth-input {
-  padding-right: 44px; /* Space for the eye button */
-}
-
-/* 👁 show/hide password button */
-.show-pass-btn {
-  position: absolute;
-  right: 12px;
-  background: none;
+.goals-add-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background:  #E8547A;
+  color: white;
   border: none;
   cursor: pointer;
-  font-size: 16px;
-  padding: 4px;
-  opacity: 0.5;
-  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(232,84,122,0.35);
+  transition: all 0.2s;
 }
 
-.show-pass-btn:hover {
-  opacity: 1;
+.goals-add-btn:hover {
+  background:#C2557A;
+  transform: scale(1.05);
 }
+
+.goals-add-btn .f7-icons {
+  font-size: 22px;
+}
+
+/* ============================================================
+   WATER TRACKER
+============================================================ */
+.water-layout {
+  display: flex; align-items: center;
+  justify-content: center; gap: 32px;
+}
+
+.bottle-wrap { display: flex; flex-direction: column; align-items: center; }
+
+.bottle-cap {
+  width: 28px; height: 13px; background: #B8DCFF;
+  border-radius: 6px 6px 0 0; margin-bottom: -2px;
+  transition: background 0.5s;
+}
+
+body.dark .bottle-cap { background: #2D4A6A; }
+
+.bottle {
+  width: 76px; height: 190px;
+  border: 2.5px solid #B8DCFF;
+  border-radius: 13px 13px 22px 22px;
+  overflow: hidden; position: relative;
+  background: var(--card); transition: border-color 0.5s;
+}
+
+body.dark .bottle { background: #0F1A2A; border-color: #2D4A6A; }
+
+.bottle-fill {
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 0%;
+  background: linear-gradient(180deg, #7EC8F0, #3A9FD8);
+  border-radius: 0 0 20px 20px;
+  transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.bottle-fill::before {
+  content: ''; position: absolute;
+  top: -6px; left: -10px; width: 120%; height: 13px;
+  background: #5BB8E8; border-radius: 50%;
+  animation: wave 2s infinite ease-in-out;
+}
+
+@keyframes wave {
+  0%   { transform: translateX(0) scaleY(1); }
+  50%  { transform: translateX(-6px) scaleY(1.2); }
+  100% { transform: translateX(0) scaleY(1); }
+}
+
+.bottle-percent {
+  font-size: 12px; font-weight: 700; color: white;
+  position: relative; z-index: 1;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.cup-buttons { display: flex; flex-direction: column; gap: 9px; }
+
+.cup-label {
+  font-size: 10px; color: var(--text-light);
+  text-align: center; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.cup-btn {
+  background: #EBF6FF; color: #2A7FB5;
+  border: 1.5px solid #C8E4FF;
+  border-radius: 10px; padding: 10px 16px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; white-space: nowrap;
+}
+
+.cup-btn:hover { background: #3A9FD8; color: white; border-color: #3A9FD8; }
+body.dark .cup-btn { background: #0F1A2A; color: #6AABDE; border-color: #2D4A6A; }
+body.dark .cup-btn:hover { background: #3A9FD8; color: white; }
+
+.remove-btn { background: var(--pink-light); color: var(--pink); border-color: var(--pink-mid); margin-top: 4px; }
+.remove-btn:hover { background: var(--pink); color: white; border-color: var(--pink); }
+body.dark .remove-btn { background: rgba(232,84,122,0.08); color: #F4A0C0; border-color: rgba(232,84,122,0.25); }
+
+/* ============================================================
+   DIET TRACKER
+============================================================ */
+.meal-list { display: flex; flex-direction: column; gap: 8px; }
+
+.meal-row {
+  border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--bg); overflow: hidden; transition: border-color 0.2s;
+}
+
+.meal-row:hover { border-color: #5BAD8F; }
+.meal-row.ticked { background: #F0FBF6; border-color: #5BAD8F; }
+body.dark .meal-row { background: rgba(255,255,255,0.025); }
+body.dark .meal-row.ticked { background: rgba(62,154,112,0.1); border-color: #5BAD8F; }
+
+.meal-top { display: flex; align-items: center; justify-content: space-between; padding: 14px; }
+.meal-left { display: flex; align-items: center; gap: 12px; }
+
+.meal-check {
+  width: 24px; height: 24px; min-width: 24px; border-radius: 50%;
+  border: 2px solid #A8D5BC; background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; cursor: pointer;
+}
+
+.meal-check.checked { background: var(--green); border-color: var(--green); }
+.meal-check.checked::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+
+.meal-info { display: flex; flex-direction: column; gap: 2px; }
+.meal-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.meal-row.ticked .meal-name { text-decoration: line-through; color: var(--text-light); }
+.meal-time { font-size: 11px; color: var(--text-light); }
+
+.meal-expand-btn {
+  background: var(--bg); color: var(--green);
+  border: 1.5px solid var(--border);
+  width: 28px; height: 28px; border-radius: 50%;
+  font-size: 18px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+}
+
+.meal-expand-btn:hover, .meal-expand-btn.open {
+  background: var(--green); color: white; border-color: var(--green);
+}
+
+.meal-expand-btn.open { transform: rotate(45deg); }
+
+.meal-body { padding: 0 14px 14px; border-top: 1px solid var(--border); }
+
+.food-list { list-style: none; display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+
+.food-item {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; padding: 8px 12px;
+  border-radius: 8px; background: var(--card);
+  border: 1px solid var(--border); color: var(--text);
+}
+
+.food-item-text { display: flex; align-items: center; gap: 7px; }
+.food-item-text::before { content: '•'; color: var(--green); font-size: 18px; line-height: 1; }
+
+.food-delete-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 12px; color: var(--pink);
+  padding: 2px 6px; border-radius: 5px;
+  opacity: 0; transition: opacity 0.2s;
+}
+
+.food-item:hover .food-delete-btn { opacity: 1; }
+
+.food-input-wrap { display: flex; gap: 8px; }
+
+.food-input {
+  flex: 1; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif;
+  background: var(--card); color: var(--text);
+  outline: none; transition: border 0.2s;
+}
+
+.food-input:focus { border-color: var(--green); }
+body.dark .food-input { background: rgba(255,255,255,0.04); }
+
+.food-add-btn {
+  background: var(--green); color: white; border: none;
+  padding: 9px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background 0.2s; white-space: nowrap;
+}
+
+.food-add-btn:hover { background: #2E7A56; }
+
+/* Past log */
+.past-day-entry { border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+
+.past-day-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; background: var(--bg); cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: background 0.2s; color: var(--text);
+}
+
+.past-day-header:hover { background: #EDF8F2; }
+body.dark .past-day-header:hover { background: rgba(62,154,112,0.07); }
+
+.past-day-badge {
+  font-size: 11px; background: #DFF5EC; color: #2E7A56;
+  padding: 3px 9px; border-radius: 100px; font-weight: 700;
+}
+
+body.dark .past-day-badge { background: rgba(62,154,112,0.15); color: #7DD4B0; }
+
+.past-chevron { font-size: 17px; color: var(--text-light); transition: transform 0.2s ease; line-height: 1; }
+
+.past-day-body { padding: 10px 14px; border-top: 1px solid var(--border); background: var(--card); }
+.past-meal-entry { margin-bottom: 8px; }
+.past-meal-name { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.past-meal-foods { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.no-past-data { font-size: 13px; color: var(--text-light); text-align: center; padding: 14px 0; }
+
+/* Diet chart */
+.diet-bars { display: flex; align-items: flex-end; gap: 5px; height: 80px; margin-bottom: 6px; }
+
+.diet-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+
+.diet-bar {
+  width: 100%; border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #7DD4B0, var(--green));
+  transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); min-height: 3px;
+}
+
+.diet-bar.today-bar { background: linear-gradient(180deg, #F472A0, var(--pink)); }
+.diet-bar-count { font-size: 10px; color: var(--text-light); margin-bottom: 3px; font-weight: 700; }
+.diet-bar-labels { display: flex; gap: 5px; }
+.diet-bar-label { flex: 1; text-align: center; font-size: 10px; color: var(--text-light); font-weight: 500; }
+.diet-bar-label.today-label { color: var(--pink); font-weight: 700; }
+
+/* ============================================================
+   WORKOUT TRACKER
+============================================================ */
+.workout-type-row { display: flex; gap: 7px; margin-bottom: 18px; }
+
+.wtype-btn {
+  flex: 1; padding: 9px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px; background: var(--bg);
+  color: var(--text-mid); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+
+.wtype-btn:hover { border-color: var(--purple); color: var(--purple); }
+.wtype-btn.active { background: var(--purple); color: white; border-color: var(--purple); }
+body.dark .wtype-btn { background: rgba(255,255,255,0.04); }
+body.dark .wtype-btn.active { background: var(--purple); }
+
+.template-wrap { margin-bottom: 14px; }
+
+.template-label {
+  font-size: 11px; color: var(--text-light); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 9px;
+}
+
+.template-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  padding: 6px 12px; border: 1.5px solid var(--border);
+  border-radius: 100px; font-size: 12px; font-weight: 600;
+  cursor: pointer; background: var(--bg); color: var(--purple);
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+
+.chip:hover { background: var(--purple); color: white; border-color: var(--purple); }
+body.dark .chip { background: rgba(112,80,200,0.08); border-color: rgba(112,80,200,0.2); }
+
+.add-exercise-wrap {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 14px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+
+.exercise-input-wrap { position: relative; width: 100%; }
+
+.exercise-input {
+  width: 100%; padding: 10px 13px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--card); color: var(--text);
+  outline: none; transition: border 0.2s;
+}
+
+.exercise-input:focus { border-color: var(--purple); }
+body.dark .exercise-input { background: rgba(255,255,255,0.04); }
+
+.sets-reps-row { display: flex; align-items: center; gap: 8px; }
+
+.sr-input {
+  width: 64px; padding: 10px 8px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--card); color: var(--text);
+  outline: none; text-align: center; transition: border 0.2s;
+}
+
+.sr-input:focus { border-color: var(--purple); }
+body.dark .sr-input { background: rgba(255,255,255,0.04); }
+
+.sr-x { font-size: 13px; color: var(--text-light); font-weight: 700; white-space: nowrap; }
+
+.add-exercise-btn {
+  flex: 1; background: var(--purple); color: white; border: none;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background 0.2s; white-space: nowrap;
+}
+
+.add-exercise-btn:hover { background: #5A38A8; }
+
+.intensity-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.intensity-btns { display: flex; gap: 5px; }
+
+.intensity-btn {
+  padding: 6px 10px; border: 1.5px solid var(--border);
+  border-radius: 100px; font-size: 11px; font-weight: 600;
+  cursor: pointer; background: var(--bg); color: var(--text-mid);
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+
+.intensity-btn.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+.exercise-list-title { font-size: 13px; font-weight: 700; color: var(--purple); margin-bottom: 10px; }
+body.dark .exercise-list-title { color: #B090F0; }
+
+.exercise-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+.exercise-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; border-radius: 10px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.exercise-item:hover { border-color: var(--purple); }
+.exercise-item-left { display: flex; align-items: center; gap: 10px; }
+
+.exercise-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--purple); min-width: 9px; }
+.exercise-dot.cardio-dot { background: #E07830; }
+
+.exercise-name { font-size: 14px; font-weight: 500; color: var(--text); }
+
+.exercise-badge {
+  font-size: 12px; font-weight: 700;
+  background: rgba(112,80,200,0.08); color: var(--purple);
+  padding: 3px 10px; border-radius: 100px;
+}
+
+.exercise-badge.cardio-badge { background: rgba(224,120,48,0.1); color: #E07830; }
+
+.exercise-delete-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; color: var(--pink);
+  padding: 3px 5px; border-radius: 5px;
+  opacity: 0; transition: opacity 0.2s;
+}
+
+.exercise-item:hover .exercise-delete-btn { opacity: 1; }
+
+.workout-bars { display: flex; align-items: flex-end; gap: 5px; height: 80px; margin-bottom: 6px; }
+
+.workout-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+
+.workout-bar {
+  width: 100%; border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #B090F0, var(--purple));
+  transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); min-height: 3px;
+}
+
+.workout-bar.today-bar { background: linear-gradient(180deg, #F472A0, var(--pink)); }
+body.dark .workout-bar { background: linear-gradient(180deg, #9A7ACA, #5A38A8); }
+body.dark .workout-bar.today-bar { background: linear-gradient(180deg, #F472A0, var(--pink)); }
+
+.workout-bar-count { font-size: 10px; color: var(--text-light); margin-bottom: 3px; font-weight: 700; }
+.workout-bar-labels { display: flex; gap: 5px; }
+.workout-bar-label { flex: 1; text-align: center; font-size: 10px; color: var(--text-light); font-weight: 500; }
+.workout-bar-label.today-label { color: var(--pink); font-weight: 700; }
+
+.past-workout-entry { border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+
+.past-workout-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; background: var(--bg); cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: background 0.2s; color: var(--text);
+}
+
+.past-workout-header:hover { background: rgba(112,80,200,0.05); }
+
+.past-workout-badge {
+  font-size: 11px; background: rgba(112,80,200,0.08); color: var(--purple);
+  padding: 3px 9px; border-radius: 100px; font-weight: 700;
+}
+
+.past-workout-body { padding: 10px 14px; border-top: 1px solid var(--border); background: var(--card); }
+
+.past-exercise-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+
+.past-exercise-row:last-child { border-bottom: none; }
+.past-exercise-name { color: var(--text); font-weight: 500; }
+.past-exercise-detail { font-size: 12px; color: var(--purple); font-weight: 700; }
+.past-exercise-detail.cardio-detail { color: #E07830; }
+
+/* Dropdown */
+.exercise-dropdown {
+  position: absolute; top: calc(100% + 5px); left: 0; width: 100%;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  z-index: 100; max-height: 210px; overflow-y: auto;
+}
+
+.exercise-option {
+  padding: 10px 14px; font-size: 13px; font-weight: 500; color: var(--text);
+  cursor: pointer; display: flex; align-items: center; gap: 9px;
+  border-bottom: 0.5px solid var(--border); transition: background 0.15s;
+}
+
+.exercise-option:last-child { border-bottom: none; }
+.exercise-option:hover { background: rgba(112,80,200,0.07); color: var(--purple); }
+
+.exercise-option-tag {
+  margin-left: auto; font-size: 10px; font-weight: 600;
+  padding: 2px 7px; border-radius: 100px;
+  background: rgba(112,80,200,0.08); color: var(--purple); white-space: nowrap;
+}
+
+.exercise-no-result { padding: 13px 14px; font-size: 12px; color: var(--text-light); text-align: center; }
+
+.exercise-dropdown::-webkit-scrollbar { width: 4px; }
+.exercise-dropdown::-webkit-scrollbar-track { background: transparent; }
+.exercise-dropdown::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+
+/* ============================================================
+   CYCLE TRACKER
+============================================================ */
+.cycle-setup-hero { text-align: center; padding: 16px 0 20px; }
+.cycle-setup-emoji { font-size: 48px; margin-bottom: 10px; line-height: 1; }
+.cycle-setup-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.cycle-setup-sub { font-size: 12px; color: var(--text-light); line-height: 1.6; max-width: 240px; margin: 0 auto; }
+
+.cycle-setup-form { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.cycle-field { display: flex; flex-direction: column; gap: 7px; }
+.cycle-field-label { font-size: 12px; font-weight: 600; color: var(--text-mid); }
+
+.cycle-date-input {
+  padding: 11px 13px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--bg); color: var(--text); outline: none;
+  transition: border 0.2s; width: 100%;
+}
+
+.cycle-date-input:focus { border-color: var(--lavender); }
+body.dark .cycle-date-input { background: rgba(255,255,255,0.05); }
+
+.cycle-days-row { display: flex; align-items: center; gap: 14px; }
+
+.cycle-days-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 20px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+
+.cycle-days-btn:hover { background: #C084FC; color: white; border-color: #C084FC; }
+
+.cycle-days-display {
+  flex: 1; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 9px 14px;
+  display: flex; align-items: baseline; gap: 5px;
+}
+
+.cycle-days-num { font-size: 26px; font-weight: 700; color: var(--lavender); line-height: 1; }
+.cycle-days-unit { font-size: 12px; color: var(--text-light); }
+
+.cycle-setup-btn {
+  background: linear-gradient(135deg, #C084FC, var(--lavender));
+  color: white; border: none; border-radius: 10px; padding: 13px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; margin-top: 4px;
+}
+
+.cycle-setup-btn:hover { opacity: 0.88; }
+
+.phase-desc-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; margin-bottom: 18px;
+}
+
+.phase-desc-text { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+.cute-calendar { margin-bottom: 18px; }
+
+.cute-cal-ar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+
+.cute-nav-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--lavender);
+  font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+
+.cute-nav-btn:hover { background: var(--lavender); color: white; border-color: var(--lavender); }
+
+.cute-cal-header { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.cute-cal-month { font-size: 17px; font-weight: 700; color: var(--text); }
+.cute-cal-year { font-size: 11px; color: var(--text-light); font-weight: 500; }
+
+.cute-day-headers { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 5px; }
+
+.cute-day-headers span {
+  text-align: center; font-size: 10px; font-weight: 700; color: var(--text-light);
+  padding: 3px 0; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.cute-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+
+.cute-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s; color: var(--text); position: relative;
+}
+
+.cute-day:hover:not(.cute-empty) { background: rgba(144,64,232,0.08); }
+.cute-day.cute-today { font-weight: 800; color: var(--lavender); }
+
+.cute-day.cute-today::after {
+  content: ''; position: absolute; bottom: 2px; left: 50%;
+  transform: translateX(-50%); width: 4px; height: 4px;
+  border-radius: 50%; background: var(--lavender);
+}
+
+.cute-day.cute-period { background: radial-gradient(circle, #FFB3C6, #FF8FAB); color: white; font-weight: 700; box-shadow: 0 0 10px rgba(255,143,171,0.5); }
+.cute-day.cute-predicted { background: rgba(255,179,198,0.25); color: #E85D8A; border: 1.5px dashed #FFB3C6; }
+.cute-day.cute-ovulation { background: radial-gradient(circle, #6EE7B7, #34D399); color: white; font-weight: 700; box-shadow: 0 0 12px rgba(52,211,153,0.5); }
+.cute-day.cute-fertile { background: rgba(110,231,183,0.2); color: #059669; border: 1.5px dashed #6EE7B7; }
+
+body.dark .cute-day.cute-period { box-shadow: 0 0 14px rgba(255,143,171,0.4); }
+body.dark .cute-day.cute-predicted { background: rgba(255,179,198,0.12); color: #FFB3C6; }
+body.dark .cute-day.cute-ovulation { box-shadow: 0 0 14px rgba(52,211,153,0.4); }
+body.dark .cute-day.cute-fertile { background: rgba(110,231,183,0.1); color: #6EE7B7; }
+
+.cute-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+.cute-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-mid); font-weight: 500; }
+.cute-legend-dot { width: 11px; height: 11px; border-radius: 50%; }
+.glow-period { background: radial-gradient(circle, #FFB3C6, #FF8FAB); box-shadow: 0 0 5px rgba(255,143,171,0.6); }
+.glow-predicted { background: rgba(255,179,198,0.4); border: 1.5px dashed #FFB3C6; }
+.glow-ovulation { background: radial-gradient(circle, #6EE7B7, #34D399); box-shadow: 0 0 5px rgba(52,211,153,0.6); }
+.glow-fertile { background: rgba(110,231,183,0.3); border: 1.5px dashed #6EE7B7; }
+
+.symptoms-section {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+
+.symptoms-section-title {
+  font-size: 11px; font-weight: 700; color: var(--text-mid);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+}
+
+.symptoms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+
+.symptom-chip {
+  padding: 8px 10px; border: 1.5px solid var(--border);
+  border-radius: 100px; background: var(--card); color: var(--text-mid);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-align: center;
+}
+
+.symptom-chip:hover { border-color: #C084FC; color: var(--lavender); }
+.symptom-chip.active { background: #F5EEFF; border-color: #C084FC; color: var(--lavender); font-weight: 700; }
+body.dark .symptom-chip { background: rgba(255,255,255,0.03); }
+body.dark .symptom-chip.active { background: rgba(192,132,252,0.12); border-color: #C084FC; color: #C084FC; }
+
+.flow-section { margin-bottom: 12px; }
+.flow-label { font-size: 11px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; }
+.flow-chips { display: flex; gap: 7px; }
+
+.flow-chip {
+  flex: 1; padding: 8px 9px; border: 1.5px solid var(--border);
+  border-radius: 100px; background: var(--card); color: var(--text-mid);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+
+.flow-chip.active { background: linear-gradient(135deg, #FFB3C6, #FF8FAB); color: white; border-color: #FF8FAB; }
+body.dark .flow-chip { background: rgba(255,255,255,0.03); }
+
+.save-sym-btn {
+  width: 100%; padding: 11px;
+  background: linear-gradient(135deg, #C084FC, var(--lavender));
+  color: white; border: none; border-radius: 10px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+}
+
+.save-sym-btn:hover { opacity: 0.88; }
+
+.edit-cycle-btn {
+  width: 100%; padding: 10px; background: none;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  color: var(--text-light); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; margin-bottom: 16px;
+}
+
+.edit-cycle-btn:hover { border-color: #C084FC; color: var(--lavender); }
+
+.cycle-history-wrap { margin-top: 4px; }
+
+.cycle-history-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  margin-bottom: 7px; transition: border-color 0.2s;
+}
+
+.cycle-history-item:hover { border-color: #E9D5FF; }
+.cycle-history-date { font-size: 13px; font-weight: 600; color: var(--text); }
+.cycle-history-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.cycle-history-len { font-size: 12px; color: var(--lavender); font-weight: 700; }
+.cycle-history-sym { font-size: 11px; color: var(--text-light); }
+
+/* ============================================================
+   AUTH OVERLAY
+============================================================ */
+.auth-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.auth-overlay.active { opacity: 1; visibility: visible; }
+
+.auth-box {
+  background: var(--card); border-radius: 24px;
+  padding: 36px 28px; width: 100%; max-width: 400px; margin: 20px;
+  position: relative; transform: translateY(36px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+}
+
+.auth-overlay.active .auth-box { transform: translateY(0); }
+
+.auth-close {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 50%; width: 30px; height: 30px;
+  font-size: 13px; cursor: pointer; color: var(--text-mid);
+  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+
+.auth-close:hover { background: var(--pink); color: white; border-color: var(--pink); }
+
+.auth-logo { text-align: center; margin-bottom: 20px; }
+.auth-logo-icon { font-size: 32px; margin-bottom: 6px; line-height: 1; }
+.auth-logo-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+.auth-logo-title span { color: var(--pink); font-style: italic; }
+
+.auth-tabs { display: flex; background: var(--bg); border-radius: 10px; padding: 3px; margin-bottom: 20px; gap: 3px; }
+
+.auth-tab {
+  flex: 1; padding: 9px; border: none; border-radius: 8px;
+  background: transparent; color: var(--text-light);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+
+.auth-tab.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+.auth-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.auth-label { font-size: 12px; font-weight: 600; color: var(--text-mid); }
+
+.auth-input {
+  padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--bg); color: var(--text); outline: none;
+  transition: border 0.2s; width: 100%;
+}
+
+.auth-input:focus { border-color: var(--pink); }
+body.dark .auth-input { background: rgba(255,255,255,0.05); }
+.auth-input.input-error { border-color: #EF4444; background: rgba(239,68,68,0.04); }
+
+.auth-input-wrap { position: relative; display: flex; align-items: center; }
+.auth-input-wrap .auth-input { padding-right: 42px; }
+
+.show-pass-btn {
+  position: absolute; right: 11px; background: none; border: none;
+  cursor: pointer; font-size: 15px; padding: 4px;
+  opacity: 0.45; transition: opacity 0.2s;
+}
+
+.show-pass-btn:hover { opacity: 1; }
 
 .auth-error {
-  font-size: 13px;
-  color: #EF4444;       /* Red */
-  background: rgba(239,68,68,0.08);
-  border: 1px solid rgba(239,68,68,0.2);
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
-  font-weight: 500;
+  font-size: 12px; color: #EF4444;
+  background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.15);
+  border-radius: 8px; padding: 8px 11px; margin-bottom: 10px; font-weight: 500;
 }
 
 .auth-submit-btn {
-  width: 100%;
-  padding: 14px;
+  width: 100%; padding: 13px;
   background: linear-gradient(135deg, var(--pink), #F472A0);
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
+  color: white; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  margin-bottom: 14px; box-shadow: 0 4px 14px rgba(232,84,122,0.25);
+}
+
+.auth-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,84,122,0.35); }
+
+.auth-switch { text-align: center; font-size: 12px; color: var(--text-light); }
+.auth-switch span { color: var(--pink); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.auth-switch span:hover { color: var(--pink-dark); }
+
+/* ============================================================
+   NAVBAR — Clean minimal
+============================================================ */
+.navbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
   font-weight: 700;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.2s;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 14px rgba(232,84,122,0.3);
+  color: var(--text);
+  letter-spacing: -0.5px;
 }
 
-.auth-submit-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(232,84,122,0.4);
+/* ============================================================
+   SETTINGS BOTTOM SHEET
+============================================================ */
+
+/* Dark overlay behind sheet */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
 }
 
-.auth-switch {
-  text-align: center;
+.settings-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The sheet itself slides up from bottom */
+.settings-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  z-index: 9001;
+  padding: 12px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.38s cubic-bezier(0.34, 1.2, 0.64, 1);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.15);
+}
+
+.settings-sheet.open {
+  transform: translateY(0);
+}
+
+/* Handle bar at top of sheet */
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 100px;
+  margin: 0 auto 20px;
+}
+
+/* Brand section */
+.sheet-brand {
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sheet-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.sheet-brand-sub {
   font-size: 13px;
   color: var(--text-light);
 }
 
-.auth-switch span {
-  color: var(--pink);
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.auth-switch span:hover {
-  color: var(--pink-dark);
-}
-
-/* ====EXERCISE DROPDOWN==== */
-
-/* Wrapper — needs position relative so dropdown positions correctly */
-.exercise-input-wrap {
-  position: relative;
-  width: 100%;
-}
-
-/* The dropdown list */
-.exercise-dropdown {
-  position: absolute;
-  top: calc(100% + 6px);   /* Sits just below the input */
-  left: 0;
-  width: 100%;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  z-index: 100;            /* On top of everything else */
-  max-height: 220px;
-  overflow-y: auto;        /* Scrollable if list is long */
-}
-
-/* Each exercise option in the dropdown */
-.exercise-option {
-  padding: 11px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  cursor: pointer;
+/* User info shown when logged in */
+.sheet-user {
+  margin: 0 16px 16px;
+  background: var(--pink-light);
+  border-radius: 14px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-bottom: 0.5px solid var(--border);
+  gap: 12px;
+  border: 1px solid var(--pink-mid);
+}
+
+body.dark .sheet-user {
+  background: rgba(232,84,122,0.08);
+  border-color: rgba(232,84,122,0.15);
+}
+
+.sheet-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), #F472A0);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sheet-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sheet-user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sheet-user-email {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* Divider line */
+.sheet-divider {
+  height: 0.5px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* Each row in the sheet */
+.sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  cursor: pointer;
   transition: background 0.15s;
 }
 
-.exercise-option:last-child {
-  border-bottom: none;
+.sheet-row:hover {
+  background: var(--bg);
 }
 
-/* Highlight on hover */
-.exercise-option:hover {
-  background: rgba(123,82,212,0.08);
-  color: #7B52D4;
-}
-
-/* Small muscle group tag on the right */
-.exercise-option-tag {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 100px;
-  background: rgba(123,82,212,0.1);
-  color: #7B52D4;
-  white-space: nowrap;
-}
-
-/* "No results" message */
-.exercise-no-result {
-  padding: 14px 16px;
-  font-size: 13px;
-  color: var(--text-light);
-  text-align: center;
-}
-
-/* Scrollbar styling for the dropdown */
-.exercise-dropdown::-webkit-scrollbar {
-  width: 4px;
-}
-
-.exercise-dropdown::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.exercise-dropdown::-webkit-scrollbar-thumb {
+.sheet-row:active {
   background: var(--border);
+}
+
+.sheet-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Colored icon box */
+.sheet-row-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sheet-row-icon .f7-icons {
+  font-size: 18px;
+}
+
+.sheet-row-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sheet-row-arrow {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* Toggle switch for dark mode */
+.sheet-toggle {
+  width: 46px;
+  height: 26px;
   border-radius: 100px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s;
+  flex-shrink: 0;
+}
+
+.sheet-toggle.on {
+  background: var(--pink);
+}
+
+.sheet-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.sheet-toggle.on .sheet-toggle-thumb {
+  transform: translateX(20px);
 }

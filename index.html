@@ -2,478 +2,604 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Glowra ✨ </title>
-  <!-- Framework7 CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@8/framework7-bundle.min.css" />
-
-<!-- Framework7 Icons -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@4/css/framework7-icons.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Glowra </title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@8/framework7-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@4/css/framework7-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header>
-    <div class="header-left">
-      <h1>Glow<span>ra</span> ✨ </h1>
-      <p class="date" id="today-date"></p>
-      <!-- Dark mode button moved here — below the date -->
-      <button class="theme-btn" id="theme-btn">🌙 Dark Mode</button>
+<div id="app">
+  <div class="view view-main">
+    <div class="page">
+
+     <!-- NAVBAR -->
+<div class="navbar glowra-navbar">
+  <div class="navbar-bg"></div>
+  <div class="navbar-inner">
+    <div class="left"></div>
+    <div class="title">
+      <span class="navbar-logo"><span class="logo-glow">Glow</span><span class="logo-ra">ra</span><span class="logo-sparkle">✨</span></span>
     </div>
-    <div class="header-right">
-      <!-- Shows user name when logged in -->
-      <div class="user-badge" id="user-badge" style="display:none">
-        <span class="user-avatar" id="user-avatar">A</span>
-        <span class="user-name" id="user-name">User</span>
-        <button class="logout-btn" onclick="logoutUser()">Log out</button>
-      </div>
-      <!-- Shows when logged out -->
-      <button class="auth-btn" id="auth-btn" onclick="showAuthOverlay('login')">
-        Sign in
+    <div class="right">
+      <button class="nav-icon-btn" onclick="openSettings()">
+        <i class="f7-icons">ellipsis_circle</i>
       </button>
     </div>
-  </header>
-  
-  <!-- FULL SCREEN AUTH OVERLAY -->
+  </div>
+</div>
+      <!-- PAGE CONTENT -->
+      <div class="page-content glowra-content">
+
+        <!-- ===== GOALS SECTION ===== -->
+<div class="section-wrap" id="section-goals">
+
+  <!-- Header -->
+  <div class="goals-header-card">
+    <div class="goals-header-top">
+      <div class="goals-header-left">
+        <p class="goals-greeting" id="goals-greeting">Good morning 🌿</p>
+        <p class="goals-date" id="today-date"></p>
+      </div>
+      </div>
+    <p class="goals-quote" id="quote-text">Loading...</p>
+  </div>
+
+  <!-- Goals card -->
+  <div class="goals-pill-row">
+    <div class="goals-progress-pill" id="goals-hero-label">0 of 0</div>
+  </div>
+
+  <div class="glowra-card goals-card">
+    <div class="goals-card-header">
+      <span class="goals-card-title">Today's Goals</span>
+      <span class="goals-count-badge" id="goals-count-badge">0</span>
+    </div>
+    <div class="goals-progress-wrap">
+      <div class="goals-progress-fill" id="goals-progress"></div>
+    </div>
+    <div class="goals-empty" id="empty-msg" style="display:none">
+      <div class="goals-empty-icon">🌱</div>
+      <p class="goals-empty-text">No goals yet!</p>
+      <p class="goals-empty-sub">Add your first goal below</p>
+    </div>
+    <ul class="goals-list" id="goals-list"></ul>
+    <div class="goals-add-wrap">
+      <input type="text" id="new-goal-input" class="goals-add-input"
+        placeholder="Add a new goal..." maxlength="60" />
+      <button class="goals-add-btn" id="add-goal-btn">
+        <i class="f7-icons">plus</i>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+        <!-- ===== WATER SECTION ===== -->
+        <div class="section-wrap" id="section-water" style="display:none">
+          <div class="section-hero water-hero">
+            <div class="water-hero-stat">
+              <span class="hero-big-num" id="water-hero-ml">0</span>
+              <span class="hero-big-unit">ml</span>
+            </div>
+            <p class="hero-goal-label">of 3000 ml daily goal</p>
+            <div class="hero-bar-track">
+              <div class="hero-bar-fill" id="water-hero-bar" style="width:0%"></div>
+            </div>
+            <p class="hero-msg-text" id="water-msg">Stay hydrated bestie! 🌸</p>
+          </div>
+          <div class="glowra-card">
+            <div class="water-layout">
+              <div class="bottle-wrap">
+                <div class="bottle-cap"></div>
+                <div class="bottle">
+                  <div class="bottle-fill" id="bottle-fill">
+                    <span class="bottle-percent" id="bottle-percent">0%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cup-buttons">
+                <p class="cup-label">Tap to log</p>
+                <button class="cup-btn" onclick="addWater(250)">+ 250ml</button>
+                <button class="cup-btn" onclick="addWater(350)">+ 350ml</button>
+                <button class="cup-btn" onclick="addWater(500)">+ 500ml</button>
+                <button class="cup-btn remove-btn" onclick="removeWater(250)">− 250ml</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DIET SECTION ===== -->
+        <div class="section-wrap" id="section-diet" style="display:none">
+          <div class="section-hero diet-hero">
+            <div class="hero-stats-row">
+              <div class="hero-stat-box">
+                <div class="hero-stat-top">
+                  <span class="hero-stat-num" id="diet-streak">0</span>
+                  <span class="hero-stat-emoji">🔥</span>
+                </div>
+                <span class="hero-stat-lbl">day streak</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat-box">
+                <div class="hero-stat-top">
+                  <span class="hero-stat-num" id="diet-done">0</span>
+                  <span class="hero-stat-of">/4</span>
+                </div>
+                <span class="hero-stat-lbl">meals today</span>
+              </div>
+            </div>
+          </div>
+          <div class="glowra-card" id="diet-card">
+            <div class="meal-list">
+              <div class="meal-row" id="meal-breakfast">
+                <div class="meal-top">
+                  <div class="meal-left">
+                    <div class="meal-check" onclick="toggleMeal('breakfast')"></div>
+                    <div class="meal-info">
+                      <span class="meal-name">🌅 Breakfast</span>
+                      <span class="meal-time">7:00 – 9:00 am</span>
+                    </div>
+                  </div>
+                  <button class="meal-expand-btn" onclick="toggleExpand('breakfast')">+</button>
+                </div>
+                <div class="meal-body" id="body-breakfast" style="display:none">
+                  <ul class="food-list" id="list-breakfast"></ul>
+                  <div class="food-input-wrap">
+                    <input type="text" class="food-input" id="input-breakfast" placeholder="e.g. 2 atta bread, egg..." maxlength="80" />
+                    <button class="food-add-btn" onclick="addFoodItem('breakfast')">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row" id="meal-lunch">
+                <div class="meal-top">
+                  <div class="meal-left">
+                    <div class="meal-check" onclick="toggleMeal('lunch')"></div>
+                    <div class="meal-info">
+                      <span class="meal-name">☀️ Lunch</span>
+                      <span class="meal-time">12:00 – 2:00 pm</span>
+                    </div>
+                  </div>
+                  <button class="meal-expand-btn" onclick="toggleExpand('lunch')">+</button>
+                </div>
+                <div class="meal-body" id="body-lunch" style="display:none">
+                  <ul class="food-list" id="list-lunch"></ul>
+                  <div class="food-input-wrap">
+                    <input type="text" class="food-input" id="input-lunch" placeholder="e.g. rice, dal, sabzi..." maxlength="80" />
+                    <button class="food-add-btn" onclick="addFoodItem('lunch')">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row" id="meal-snack">
+                <div class="meal-top">
+                  <div class="meal-left">
+                    <div class="meal-check" onclick="toggleMeal('snack')"></div>
+                    <div class="meal-info">
+                      <span class="meal-name">🍎 Snack</span>
+                      <span class="meal-time">3:00 – 5:00 pm</span>
+                    </div>
+                  </div>
+                  <button class="meal-expand-btn" onclick="toggleExpand('snack')">+</button>
+                </div>
+                <div class="meal-body" id="body-snack" style="display:none">
+                  <ul class="food-list" id="list-snack"></ul>
+                  <div class="food-input-wrap">
+                    <input type="text" class="food-input" id="input-snack" placeholder="e.g. fruits, nuts..." maxlength="80" />
+                    <button class="food-add-btn" onclick="addFoodItem('snack')">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="meal-row" id="meal-dinner">
+                <div class="meal-top">
+                  <div class="meal-left">
+                    <div class="meal-check" onclick="toggleMeal('dinner')"></div>
+                    <div class="meal-info">
+                      <span class="meal-name">🌙 Dinner</span>
+                      <span class="meal-time">7:00 – 9:00 pm</span>
+                    </div>
+                  </div>
+                  <button class="meal-expand-btn" onclick="toggleExpand('dinner')">+</button>
+                </div>
+                <div class="meal-body" id="body-dinner" style="display:none">
+                  <ul class="food-list" id="list-dinner"></ul>
+                  <div class="food-input-wrap">
+                    <input type="text" class="food-input" id="input-dinner" placeholder="e.g. roti, dal, salad..." maxlength="80" />
+                    <button class="food-add-btn" onclick="addFoodItem('dinner')">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glowra-card">
+            <p class="card-section-title">📖 Past days food log</p>
+            <div id="past-log-list"></div>
+          </div>
+          <div class="glowra-card">
+            <p class="card-section-title">📊 Last 7 days</p>
+            <div class="diet-bars" id="diet-bars"></div>
+            <div class="diet-bar-labels" id="diet-bar-labels"></div>
+          </div>
+        </div>
+
+        <!-- ===== WORKOUT SECTION ===== -->
+        <div class="section-wrap" id="section-workout" style="display:none">
+          <div class="section-hero workout-hero">
+            <div class="hero-stats-row">
+              <div class="hero-stat-box">
+                <div class="hero-stat-top">
+                  <span class="hero-stat-num" id="workout-streak">0</span>
+                  <span class="hero-stat-emoji">🔥</span>
+                </div>
+                <span class="hero-stat-lbl">day streak</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat-box">
+                <div class="hero-stat-top">
+                  <span class="hero-stat-num" id="workout-done-num">0</span>
+                </div>
+                <span class="hero-stat-lbl">exercises today</span>
+              </div>
+            </div>
+          </div>
+          <div class="glowra-card" id="workout-card">
+            <div class="workout-type-row">
+              <button class="wtype-btn active" id="wtype-gym" onclick="setWorkoutType('gym')">🏋️ Gym</button>
+              <button class="wtype-btn" id="wtype-home" onclick="setWorkoutType('home')">🏠 Home</button>
+              <button class="wtype-btn" id="wtype-cardio" onclick="setWorkoutType('cardio')">🏃 Cardio</button>
+            </div>
+            <div id="section-strength">
+              <div class="template-wrap">
+                <p class="template-label">Quick add</p>
+                <div class="template-chips" id="template-chips"></div>
+              </div>
+              <div class="add-exercise-wrap">
+                <div class="exercise-input-wrap">
+                  <input type="text" class="exercise-input" id="exercise-name"
+                    placeholder="Tap to pick or type exercise..." maxlength="40"
+                    onclick="showExerciseDropdown()"
+                    oninput="filterExerciseDropdown()"
+                    autocomplete="off" />
+                  <div class="exercise-dropdown" id="exercise-dropdown" style="display:none"></div>
+                </div>
+                <div class="sets-reps-row">
+                  <input type="number" class="sr-input" id="exercise-sets" placeholder="Sets" min="1" max="20" />
+                  <span class="sr-x">×</span>
+                  <input type="number" class="sr-input" id="exercise-reps" placeholder="Reps" min="1" max="100" />
+                  <button class="add-exercise-btn" onclick="addExercise()">Add</button>
+                </div>
+              </div>
+              <p class="exercise-list-title" id="exercise-list-title" style="display:none">Today's workout 🌟</p>
+              <div class="exercise-list" id="exercise-list"></div>
+            </div>
+            <div id="section-cardio" style="display:none">
+              <div class="template-wrap">
+                <p class="template-label">Select machine</p>
+                <div class="template-chips" id="cardio-chips">
+                  <button class="chip" onclick="fillCardioName('Treadmill 🏃')">🏃 Treadmill</button>
+                  <button class="chip" onclick="fillCardioName('Stairmaster 🪜')">🪜 Stairmaster</button>
+                  <button class="chip" onclick="fillCardioName('Cycling 🚴')">🚴 Cycling</button>
+                  <button class="chip" onclick="fillCardioName('Rowing 🚣')">🚣 Rowing</button>
+                  <button class="chip" onclick="fillCardioName('Elliptical ⚡')">⚡ Elliptical</button>
+                </div>
+              </div>
+              <div class="add-exercise-wrap">
+                <input type="text" class="exercise-input" id="cardio-name" placeholder="e.g. Treadmill..." maxlength="40" />
+                <div class="sets-reps-row">
+                  <input type="number" class="sr-input" id="cardio-hours" placeholder="Hrs" min="0" max="10" />
+                  <span class="sr-x">hr</span>
+                  <input type="number" class="sr-input" id="cardio-mins" placeholder="Mins" min="0" max="59" />
+                  <span class="sr-x">min</span>
+                </div>
+                <div class="intensity-row">
+                  <p class="template-label" style="margin:0">Intensity</p>
+                  <div class="intensity-btns">
+                    <button class="intensity-btn active" id="intensity-light" onclick="setIntensity('light')">🟢 Light</button>
+                    <button class="intensity-btn" id="intensity-moderate" onclick="setIntensity('moderate')">🟡 Moderate</button>
+                    <button class="intensity-btn" id="intensity-intense" onclick="setIntensity('intense')">🔴 Intense</button>
+                  </div>
+                </div>
+                <button class="add-exercise-btn" onclick="addCardio()">+ Log Cardio</button>
+              </div>
+              <p class="exercise-list-title" id="cardio-list-title" style="display:none">Today's cardio 🔥</p>
+              <div class="exercise-list" id="cardio-list"></div>
+            </div>
+          </div>
+          <div class="glowra-card">
+            <p class="card-section-title">📊 Last 7 days</p>
+            <div class="workout-bars" id="workout-bars"></div>
+            <div class="workout-bar-labels" id="workout-bar-labels"></div>
+          </div>
+          <div class="glowra-card">
+            <p class="card-section-title">📖 Past workouts</p>
+            <div id="past-workout-list"></div>
+          </div>
+        </div>
+
+        <!-- ===== CYCLE SECTION ===== -->
+        <div class="section-wrap" id="section-cycle" style="display:none">
+          <div class="section-hero cycle-hero" id="cycle-hero" style="display:none">
+            <div class="phase-pill" id="phase-pill">
+              <span class="phase-pill-icon" id="phase-pill-icon">🌸</span>
+              <div class="phase-pill-text">
+                <span class="phase-pill-name" id="phase-pill-name">—</span>
+                <span class="phase-pill-day" id="phase-pill-day">—</span>
+              </div>
+            </div>
+            <div class="hero-stats-row cycle-stats-row">
+              <div class="hero-stat-box">
+                <span class="hero-stat-num" id="next-period-days">—</span>
+                <span class="hero-stat-lbl">until period</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-num" id="cycle-day-num">—</span>
+                <span class="hero-stat-lbl">day of cycle</span>
+              </div>
+              <div class="hero-stat-divider"></div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-num" id="fertile-days-left">—</span>
+                <span class="hero-stat-lbl">fertile window</span>
+              </div>
+            </div>
+          </div>
+          <div class="glowra-card" id="cycle-card">
+            <div id="cycle-setup" style="display:none">
+              <div class="cycle-setup-hero">
+                <div class="cycle-setup-emoji">🌙</div>
+                <p class="cycle-setup-title">Let's set up your cycle</p>
+                <p class="cycle-setup-sub">We'll predict your next period, ovulation and fertile window</p>
+              </div>
+              <div class="cycle-setup-form">
+                <div class="cycle-field">
+                  <label class="cycle-field-label">When did your last period start?</label>
+                  <input type="date" class="cycle-date-input" id="setup-last-date" />
+                </div>
+                <div class="cycle-field">
+                  <label class="cycle-field-label">How long does your period usually last?</label>
+                  <div class="cycle-days-row">
+                    <button class="cycle-days-btn" onclick="adjustPeriodLen(-1)">−</button>
+                    <div class="cycle-days-display">
+                      <span class="cycle-days-num" id="setup-period-len">5</span>
+                      <span class="cycle-days-unit">days</span>
+                    </div>
+                    <button class="cycle-days-btn" onclick="adjustPeriodLen(1)">+</button>
+                  </div>
+                </div>
+                <div class="cycle-field">
+                  <label class="cycle-field-label">Average cycle length</label>
+                  <div class="cycle-days-row">
+                    <button class="cycle-days-btn" onclick="adjustCycleLen(-1)">−</button>
+                    <div class="cycle-days-display">
+                      <span class="cycle-days-num" id="setup-cycle-len">28</span>
+                      <span class="cycle-days-unit">days</span>
+                    </div>
+                    <button class="cycle-days-btn" onclick="adjustCycleLen(1)">+</button>
+                  </div>
+                </div>
+                <button class="cycle-setup-btn" onclick="saveCycleSetup()">Start tracking ✨</button>
+              </div>
+            </div>
+            <div id="cycle-main" style="display:none">
+              <div class="phase-desc-card">
+                <p class="phase-desc-text" id="phase-desc-text">—</p>
+              </div>
+              <div class="cute-calendar">
+                <div class="cute-cal-nav">
+                  <button class="cute-nav-btn" onclick="changeCycleMonth(-1)">‹</button>
+                  <div class="cute-cal-header">
+                    <span class="cute-cal-month" id="cycle-cal-month"></span>
+                    <span class="cute-cal-year" id="cycle-cal-year"></span>
+                  </div>
+                  <button class="cute-nav-btn" onclick="changeCycleMonth(1)">›</button>
+                </div>
+                <div class="cute-day-headers">
+                  <span>Su</span><span>Mo</span><span>Tu</span>
+                  <span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="cute-cal-grid" id="cute-cal-grid"></div>
+                <div class="cute-legend">
+                  <div class="cute-legend-item"><div class="cute-legend-dot glow-period"></div><span>Period</span></div>
+                  <div class="cute-legend-item"><div class="cute-legend-dot glow-predicted"></div><span>Predicted</span></div>
+                  <div class="cute-legend-item"><div class="cute-legend-dot glow-ovulation"></div><span>Ovulation</span></div>
+                  <div class="cute-legend-item"><div class="cute-legend-dot glow-fertile"></div><span>Fertile</span></div>
+                </div>
+              </div>
+              <div class="symptoms-section">
+                <p class="symptoms-section-title">Today's symptoms 🌿</p>
+                <div class="symptoms-grid">
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'cramps')">🤕 Cramps</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'bloating')">😮 Bloating</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'headache')">🤯 Headache</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'fatigue')">😴 Fatigue</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'backpain')">🔙 Back pain</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'nausea')">🤢 Nausea</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'spotting')">🩸 Spotting</button>
+                  <button class="symptom-chip" onclick="toggleSymptom(this,'pms')">😤 PMS</button>
+                </div>
+                <div class="flow-section">
+                  <p class="flow-label">Flow 💧</p>
+                  <div class="flow-chips">
+                    <button class="flow-chip" id="flow-light" onclick="setFlow('light')">Light</button>
+                    <button class="flow-chip" id="flow-medium" onclick="setFlow('medium')">Medium</button>
+                    <button class="flow-chip" id="flow-heavy" onclick="setFlow('heavy')">Heavy</button>
+                  </div>
+                </div>
+                <button class="save-sym-btn" onclick="saveSymptoms()">Save ✓</button>
+              </div>
+              <button class="edit-cycle-btn" onclick="showCycleSetup()">⚙️ Edit cycle settings</button>
+              <div class="cycle-history-wrap">
+                <p class="card-section-title">📖 Cycle history</p>
+                <div id="period-history-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 20px"></div>
+      </div><!-- end page-content -->
+
+      <!-- BOTTOM TABBAR -->
+      <div class="toolbar toolbar-bottom glowra-tabbar">
+        <div class="toolbar-inner">
+          <button class="glowra-tab glowra-tab-active" id="tabnav-goals" onclick="navigateTo('goals')">
+            <i class="f7-icons">checkmark_circle</i>
+            <span class="glowra-tab-label">Goals</span>
+          </button>
+          <button class="glowra-tab" id="tabnav-water" onclick="navigateTo('water')">
+            <i class="f7-icons">drop</i>
+            <span class="glowra-tab-label">Water</span>
+          </button>
+          <button class="glowra-tab" id="tabnav-diet" onclick="navigateTo('diet')">
+            <i class="f7-icons">leaf_arrow_circlepath</i>
+            <span class="glowra-tab-label">Diet</span>
+          </button>
+          <button class="glowra-tab" id="tabnav-workout" onclick="navigateTo('workout')">
+            <i class="f7-icons">bolt_circle</i>
+            <span class="glowra-tab-label">Workout</span>
+          </button>
+          <button class="glowra-tab" id="tabnav-cycle" onclick="navigateTo('cycle')">
+            <i class="f7-icons">heart_circle</i>
+            <span class="glowra-tab-label">Cycle</span>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end page -->
+  </div><!-- end view-main -->
+
+  <!-- AUTH OVERLAY -->
   <div class="auth-overlay" id="auth-overlay">
-    <div class="auth-box" id="auth-box">
-  
-      <!-- Close button -->
+    <div class="auth-box">
       <button class="auth-close" onclick="hideAuthOverlay()">✕</button>
-  
-      <!-- Logo area -->
       <div class="auth-logo">
         <div class="auth-logo-icon">✨</div>
         <h2 class="auth-logo-title">Glow<span>ra</span></h2>
       </div>
-  
-      <!-- Tab switcher — Login / Sign up -->
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-login"
-          onclick="switchAuthTab('login')">Sign in</button>
-        <button class="auth-tab" id="tab-signup"
-          onclick="switchAuthTab('signup')">Sign up</button>
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign in</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign up</button>
       </div>
-  
-      <!-- LOGIN FORM -->
       <div id="login-form">
         <div class="auth-field">
           <label class="auth-label">Email or phone number</label>
-          <input type="text" class="auth-input" id="login-identifier"
-            placeholder="your@email.com or 9876543210" />
+          <input type="text" class="auth-input" id="login-identifier" placeholder="your@email.com or 9876543210" />
         </div>
         <div class="auth-field">
           <label class="auth-label">Password</label>
           <div class="auth-input-wrap">
-            <input type="password" class="auth-input" id="login-password"
-              placeholder="Enter your password" />
+            <input type="password" class="auth-input" id="login-password" placeholder="Enter your password" />
             <button class="show-pass-btn" onclick="togglePassword('login-password', this)">👁</button>
           </div>
         </div>
-        <p class="auth-error" id="login-error" style="display:none">
-          Incorrect details. Please try again.
-        </p>
+        <p class="auth-error" id="login-error" style="display:none"></p>
         <button class="auth-submit-btn" onclick="loginUser()">Sign in →</button>
-        <p class="auth-switch">
-          Don't have an account?
-          <span onclick="switchAuthTab('signup')">Sign up</span>
-        </p>
+        <p class="auth-switch">Don't have an account? <span onclick="switchAuthTab('signup')">Sign up</span></p>
       </div>
-  
-      <!-- SIGNUP FORM -->
       <div id="signup-form" style="display:none">
         <div class="auth-field">
           <label class="auth-label">Your name</label>
-          <input type="text" class="auth-input" id="signup-name"
-            placeholder="e.g. Priya" maxlength="40" />
+          <input type="text" class="auth-input" id="signup-name" placeholder="e.g. Priya" maxlength="40" />
         </div>
         <div class="auth-field">
           <label class="auth-label">Email or phone number</label>
-          <input type="text" class="auth-input" id="signup-identifier"
-            placeholder="your@email.com or 9876543210" />
+          <input type="text" class="auth-input" id="signup-identifier" placeholder="your@email.com or 9876543210" />
         </div>
         <div class="auth-field">
           <label class="auth-label">Password</label>
           <div class="auth-input-wrap">
-            <input type="password" class="auth-input" id="signup-password"
-              placeholder="Create a password (min 6 characters)" />
+            <input type="password" class="auth-input" id="signup-password" placeholder="Create a password (min 6 chars)" />
             <button class="show-pass-btn" onclick="togglePassword('signup-password', this)">👁</button>
           </div>
         </div>
-        <p class="auth-error" id="signup-error" style="display:none">
-          This account already exists.
-        </p>
+        <p class="auth-error" id="signup-error" style="display:none"></p>
         <button class="auth-submit-btn" onclick="signupUser()">Create account →</button>
-        <p class="auth-switch">
-          Already have an account?
-          <span onclick="switchAuthTab('login')">Sign in</span>
-        </p>
+        <p class="auth-switch">Already have an account? <span onclick="switchAuthTab('login')">Sign in</span></p>
       </div>
-  
     </div>
   </div>
 
-  <div class="card" id="quote-card">
-    <p class="quote-text" id="quote-text">Loading your quote...</p>
+  <!-- SETTINGS BOTTOM SHEET -->
+<div class="settings-overlay" id="settings-overlay" onclick="closeSettings()"></div>
+<div class="settings-sheet" id="settings-sheet">
+
+  <!-- Handle bar -->
+  <div class="sheet-handle"></div>
+
+  <!-- App branding -->
+  <div class="sheet-brand">
+    <span class="sheet-brand-name">Glowra</span>
+    <span class="sheet-brand-sub">Your personal glow up tracker</span>
   </div>
 
-  <div class="grid">
-
-    <!-- DAILY GOALS -->
-    <div class="card">
-      <h2>📋 Daily Goals</h2>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="goals-progress"></div>
-      </div>
-      <p class="progress-label" id="goals-label">0 of 0 done</p>
-      <ul class="goals-list" id="goals-list"></ul>
-      <div class="add-goal-wrap">
-        <input type="text" id="new-goal-input" class="goal-input" placeholder="Add your own goal..." maxlength="60" />
-        <button class="add-goal-btn" id="add-goal-btn">+ Add</button>
-      </div>
-      <p class="empty-msg" id="empty-msg" style="display:none">No goals yet! Add your first one above 🌸</p>
+  <!-- Logged in user info — hidden by default -->
+  <div class="sheet-user" id="sheet-user" style="display:none">
+    <div class="sheet-user-avatar" id="sheet-user-avatar">A</div>
+    <div class="sheet-user-info">
+      <span class="sheet-user-name" id="sheet-user-name">User</span>
+      <span class="sheet-user-email" id="sheet-user-email">Logged in</span>
     </div>
-
-    <!-- WATER TRACKER -->
-    <div class="card">
-      <h2>💧 Water Tracker</h2>
-      <div class="water-layout">
-        <div class="bottle-wrap">
-          <div class="bottle-cap"></div>
-          <div class="bottle">
-            <div class="bottle-fill" id="bottle-fill">
-              <span class="bottle-percent" id="bottle-percent">0%</span>
-            </div>
-          </div>
-        </div>
-        <div class="cup-buttons">
-          <p class="cup-label">Tap to log</p>
-          <button class="cup-btn" onclick="addWater(250)">+ 250ml</button>
-          <button class="cup-btn" onclick="addWater(350)">+ 350ml</button>
-          <button class="cup-btn" onclick="addWater(500)">+ 500ml</button>
-          <button class="cup-btn remove-btn" onclick="removeWater(250)">− 250ml</button>
-        </div>
-      </div>
-      <div class="water-info">
-        <span id="water-drunk">0 ml</span>
-        <span class="water-goal-text">of 3000ml goal</span>
-      </div>
-      <p class="water-msg" id="water-msg">Stay hydrated bestie! 🌸</p>
-    </div>
-
-    <!-- DIET TRACKER -->
-    <div class="card" id="diet-card">
-      <h2>🥗 Diet Tracker</h2>
-      <div class="diet-top-row">
-        <div class="diet-streak-box">
-          <span class="diet-streak-num" id="diet-streak">0</span>
-          <span class="diet-streak-fire">🔥</span>
-          <span class="diet-streak-lbl">day streak</span>
-        </div>
-        <div class="diet-done-box">
-          <span id="diet-done">0</span><span class="diet-done-total">/4</span>
-          <span class="diet-done-lbl">meals today</span>
-        </div>
-      </div>
-      <div class="meal-list">
-        <div class="meal-row" id="meal-breakfast">
-          <div class="meal-top">
-            <div class="meal-left">
-              <div class="meal-check" onclick="toggleMeal('breakfast')"></div>
-              <div class="meal-info">
-                <span class="meal-name">🌅 Breakfast</span>
-                <span class="meal-time">7:00 – 9:00 am</span>
-              </div>
-            </div>
-            <button class="meal-expand-btn" onclick="toggleExpand('breakfast')">+</button>
-          </div>
-          <div class="meal-body" id="body-breakfast" style="display:none">
-            <ul class="food-list" id="list-breakfast"></ul>
-            <div class="food-input-wrap">
-              <input type="text" class="food-input" id="input-breakfast" placeholder="e.g. 2 atta bread, egg..." maxlength="80" />
-              <button class="food-add-btn" onclick="addFoodItem('breakfast')">+ Add</button>
-            </div>
-          </div>
-        </div>
-        <div class="meal-row" id="meal-lunch">
-          <div class="meal-top">
-            <div class="meal-left">
-              <div class="meal-check" onclick="toggleMeal('lunch')"></div>
-              <div class="meal-info">
-                <span class="meal-name">☀️ Lunch</span>
-                <span class="meal-time">12:00 – 2:00 pm</span>
-              </div>
-            </div>
-            <button class="meal-expand-btn" onclick="toggleExpand('lunch')">+</button>
-          </div>
-          <div class="meal-body" id="body-lunch" style="display:none">
-            <ul class="food-list" id="list-lunch"></ul>
-            <div class="food-input-wrap">
-              <input type="text" class="food-input" id="input-lunch" placeholder="e.g. rice, dal, sabzi..." maxlength="80" />
-              <button class="food-add-btn" onclick="addFoodItem('lunch')">+ Add</button>
-            </div>
-          </div>
-        </div>
-        <div class="meal-row" id="meal-snack">
-          <div class="meal-top">
-            <div class="meal-left">
-              <div class="meal-check" onclick="toggleMeal('snack')"></div>
-              <div class="meal-info">
-                <span class="meal-name">🍎 Snack</span>
-                <span class="meal-time">3:00 – 5:00 pm</span>
-              </div>
-            </div>
-            <button class="meal-expand-btn" onclick="toggleExpand('snack')">+</button>
-          </div>
-          <div class="meal-body" id="body-snack" style="display:none">
-            <ul class="food-list" id="list-snack"></ul>
-            <div class="food-input-wrap">
-              <input type="text" class="food-input" id="input-snack" placeholder="e.g. fruits, nuts..." maxlength="80" />
-              <button class="food-add-btn" onclick="addFoodItem('snack')">+ Add</button>
-            </div>
-          </div>
-        </div>
-        <div class="meal-row" id="meal-dinner">
-          <div class="meal-top">
-            <div class="meal-left">
-              <div class="meal-check" onclick="toggleMeal('dinner')"></div>
-              <div class="meal-info">
-                <span class="meal-name">🌙 Dinner</span>
-                <span class="meal-time">7:00 – 9:00 pm</span>
-              </div>
-            </div>
-            <button class="meal-expand-btn" onclick="toggleExpand('dinner')">+</button>
-          </div>
-          <div class="meal-body" id="body-dinner" style="display:none">
-            <ul class="food-list" id="list-dinner"></ul>
-            <div class="food-input-wrap">
-              <input type="text" class="food-input" id="input-dinner" placeholder="e.g. roti, dal, salad..." maxlength="80" />
-              <button class="food-add-btn" onclick="addFoodItem('dinner')">+ Add</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="past-log-wrap">
-        <p class="chart-title">📖 Past days food log</p>
-        <div id="past-log-list"></div>
-      </div>
-      <div class="diet-chart-wrap">
-        <p class="chart-title">📊 Last 7 days</p>
-        <div class="diet-bars" id="diet-bars"></div>
-        <div class="diet-bar-labels" id="diet-bar-labels"></div>
-      </div>
-    </div>
-
-    <!-- WORKOUT TRACKER -->
-    <div class="card" id="workout-card">
-      <h2>💪 Workout Tracker</h2>
-      <div class="workout-top-row">
-        <div class="workout-streak-box">
-          <span class="workout-streak-num" id="workout-streak">0</span>
-          <span class="workout-fire">🔥</span>
-          <span class="workout-streak-lbl">day streak</span>
-        </div>
-        <div class="workout-done-box">
-          <span class="workout-done-num" id="workout-done-num">0</span>
-          <span class="workout-done-lbl">exercises today</span>
-        </div>
-      </div>
-      <div class="workout-type-row">
-        <button class="wtype-btn active" id="wtype-gym" onclick="setWorkoutType('gym')">🏋️ Gym</button>
-        <button class="wtype-btn" id="wtype-home" onclick="setWorkoutType('home')">🏠 Home</button>
-        <button class="wtype-btn" id="wtype-cardio" onclick="setWorkoutType('cardio')">🏃 Cardio</button>
-      </div>
-      <div id="section-strength">
-        <div class="template-wrap">
-          <p class="template-label">Quick add</p>
-          <div class="template-chips" id="template-chips"></div>
-        </div>
-        <div class="add-exercise-wrap">
-          <div class="exercise-input-wrap">
-            <input type="text" class="exercise-input" id="exercise-name"
-              placeholder="Click to pick or type exercise..." maxlength="40"
-              onclick="showExerciseDropdown()"
-              oninput="filterExerciseDropdown()"
-              autocomplete="off" />
-            <div class="exercise-dropdown" id="exercise-dropdown" style="display:none"></div>
-          </div>
-          <div class="sets-reps-row">
-            <input type="number" class="sr-input" id="exercise-sets" placeholder="Sets" min="1" max="20" />
-            <span class="sr-x">×</span>
-            <input type="number" class="sr-input" id="exercise-reps" placeholder="Reps" min="1" max="100" />
-            <button class="add-exercise-btn" onclick="addExercise()">+ Add</button>
-          </div>
-        </div>
-        <p class="exercise-list-title" id="exercise-list-title" style="display:none">Today's workout 🌟</p>
-        <div class="exercise-list" id="exercise-list"></div>
-      </div>
-      <div id="section-cardio" style="display:none">
-        <div class="template-wrap">
-          <p class="template-label">Select machine</p>
-          <div class="template-chips" id="cardio-chips">
-            <button class="chip" onclick="fillCardioName('Treadmill 🏃')">🏃 Treadmill</button>
-            <button class="chip" onclick="fillCardioName('Stairmaster 🪜')">🪜 Stairmaster</button>
-            <button class="chip" onclick="fillCardioName('Cycling 🚴')">🚴 Cycling</button>
-            <button class="chip" onclick="fillCardioName('Rowing 🚣')">🚣 Rowing</button>
-            <button class="chip" onclick="fillCardioName('Elliptical ⚡')">⚡ Elliptical</button>
-          </div>
-        </div>
-        <div class="add-exercise-wrap">
-          <input type="text" class="exercise-input" id="cardio-name" placeholder="e.g. Treadmill..." maxlength="40" />
-          <div class="sets-reps-row">
-            <input type="number" class="sr-input" id="cardio-hours" placeholder="Hrs" min="0" max="10" />
-            <span class="sr-x">hr</span>
-            <input type="number" class="sr-input" id="cardio-mins" placeholder="Mins" min="0" max="59" />
-            <span class="sr-x">min</span>
-          </div>
-          <div class="intensity-row">
-            <p class="template-label" style="margin:0">Intensity</p>
-            <div class="intensity-btns">
-              <button class="intensity-btn active" id="intensity-light" onclick="setIntensity('light')">🟢 Light</button>
-              <button class="intensity-btn" id="intensity-moderate" onclick="setIntensity('moderate')">🟡 Moderate</button>
-              <button class="intensity-btn" id="intensity-intense" onclick="setIntensity('intense')">🔴 Intense</button>
-            </div>
-          </div>
-          <button class="add-exercise-btn" onclick="addCardio()">+ Log Cardio</button>
-        </div>
-        <p class="exercise-list-title" id="cardio-list-title" style="display:none">Today's cardio 🔥</p>
-        <div class="exercise-list" id="cardio-list"></div>
-      </div>
-      <div class="workout-chart-wrap">
-        <p class="chart-title">📊 Last 7 days</p>
-        <div class="workout-bars" id="workout-bars"></div>
-        <div class="workout-bar-labels" id="workout-bar-labels"></div>
-      </div>
-      <div class="past-workout-wrap">
-        <p class="chart-title">📖 Past workouts</p>
-        <div id="past-workout-list"></div>
-      </div>
-    </div>
-
-    <!-- CYCLE TRACKER -->
-    <div class="card" id="cycle-card">
-      <h2>🌸 Cycle Tracker</h2>
-
-      <div id="cycle-setup" style="display:none">
-        <div class="cycle-setup-hero">
-          <div class="cycle-setup-emoji">🌙</div>
-          <p class="cycle-setup-title">Let's set up your cycle</p>
-          <p class="cycle-setup-sub">We'll predict your next period, ovulation and fertile window</p>
-        </div>
-        <div class="cycle-setup-form">
-          <div class="cycle-field">
-            <label class="cycle-field-label">When did your last period start?</label>
-            <input type="date" class="cycle-date-input" id="setup-last-date" />
-          </div>
-          <div class="cycle-field">
-            <label class="cycle-field-label">How long does your period usually last?</label>
-            <div class="cycle-days-row">
-              <button class="cycle-days-btn" onclick="adjustPeriodLen(-1)">−</button>
-              <div class="cycle-days-display">
-                <span class="cycle-days-num" id="setup-period-len">5</span>
-                <span class="cycle-days-unit">days</span>
-              </div>
-              <button class="cycle-days-btn" onclick="adjustPeriodLen(1)">+</button>
-            </div>
-          </div>
-          <div class="cycle-field">
-            <label class="cycle-field-label">Average cycle length</label>
-            <div class="cycle-days-row">
-              <button class="cycle-days-btn" onclick="adjustCycleLen(-1)">−</button>
-              <div class="cycle-days-display">
-                <span class="cycle-days-num" id="setup-cycle-len">28</span>
-                <span class="cycle-days-unit">days</span>
-              </div>
-              <button class="cycle-days-btn" onclick="adjustCycleLen(1)">+</button>
-            </div>
-          </div>
-          <button class="cycle-setup-btn" onclick="saveCycleSetup()">Start tracking ✨</button>
-        </div>
-      </div>
-
-      <div id="cycle-main" style="display:none">
-        <div class="phase-pill-wrap">
-          <div class="phase-pill" id="phase-pill">
-            <span class="phase-pill-icon" id="phase-pill-icon">🌸</span>
-            <div class="phase-pill-text">
-              <span class="phase-pill-name" id="phase-pill-name">—</span>
-              <span class="phase-pill-day" id="phase-pill-day">—</span>
-            </div>
-          </div>
-        </div>
-        <div class="cycle-stats-row">
-          <div class="cycle-stat-box">
-            <span class="cycle-stat-num" id="next-period-days">—</span>
-            <span class="cycle-stat-lbl">until period</span>
-          </div>
-          <div class="cycle-stat-box mid-stat">
-            <span class="cycle-stat-num" id="cycle-day-num">—</span>
-            <span class="cycle-stat-lbl">day of cycle</span>
-          </div>
-          <div class="cycle-stat-box">
-            <span class="cycle-stat-num" id="fertile-days-left">—</span>
-            <span class="cycle-stat-lbl">fertile window</span>
-          </div>
-        </div>
-        <div class="phase-desc-card">
-          <p class="phase-desc-text" id="phase-desc-text">—</p>
-        </div>
-        <div class="cute-calendar">
-          <div class="cute-cal-nav">
-            <button class="cute-nav-btn" onclick="changeCycleMonth(-1)">‹</button>
-            <div class="cute-cal-header">
-              <span class="cute-cal-month" id="cycle-cal-month"></span>
-              <span class="cute-cal-year" id="cycle-cal-year"></span>
-            </div>
-            <button class="cute-nav-btn" onclick="changeCycleMonth(1)">›</button>
-          </div>
-          <div class="cute-day-headers">
-            <span>Su</span><span>Mo</span><span>Tu</span>
-            <span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-          </div>
-          <div class="cute-cal-grid" id="cute-cal-grid"></div>
-          <div class="cute-legend">
-            <div class="cute-legend-item"><div class="cute-legend-dot glow-period"></div><span>Period</span></div>
-            <div class="cute-legend-item"><div class="cute-legend-dot glow-predicted"></div><span>Predicted</span></div>
-            <div class="cute-legend-item"><div class="cute-legend-dot glow-ovulation"></div><span>Ovulation</span></div>
-            <div class="cute-legend-item"><div class="cute-legend-dot glow-fertile"></div><span>Fertile</span></div>
-          </div>
-        </div>
-        <div class="symptoms-section">
-          <p class="symptoms-section-title">Today's symptoms 🌿</p>
-          <div class="symptoms-grid">
-            <button class="symptom-chip" onclick="toggleSymptom(this,'cramps')">🤕 Cramps</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'bloating')">😮 Bloating</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'headache')">🤯 Headache</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'fatigue')">😴 Fatigue</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'backpain')">🔙 Back pain</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'nausea')">🤢 Nausea</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'spotting')">🩸 Spotting</button>
-            <button class="symptom-chip" onclick="toggleSymptom(this,'pms')">😤 PMS</button>
-          </div>
-          <div class="flow-section">
-            <p class="flow-label">Flow 💧</p>
-            <div class="flow-chips">
-              <button class="flow-chip" id="flow-light" onclick="setFlow('light')">Light</button>
-              <button class="flow-chip" id="flow-medium" onclick="setFlow('medium')">Medium</button>
-              <button class="flow-chip" id="flow-heavy" onclick="setFlow('heavy')">Heavy</button>
-            </div>
-          </div>
-          <button class="save-sym-btn" onclick="saveSymptoms()">Save ✓</button>
-        </div>
-        <button class="edit-cycle-btn" onclick="showCycleSetup()">⚙️ Edit cycle settings</button>
-        <div class="cycle-history-wrap">
-          <p class="chart-title">📖 Cycle history</p>
-          <div id="period-history-list"></div>
-        </div>
-      </div>
-
-    </div>
-
   </div>
-  <!-- Framework7 JS -->
+
+  <div class="sheet-divider"></div>
+
+  <!-- Dark mode toggle -->
+  <div class="sheet-row" onclick="toggleThemeFromSheet()">
+    <div class="sheet-row-left">
+      <div class="sheet-row-icon" style="background:#FFF0F4">
+        <i class="f7-icons" id="sheet-theme-icon" style="color:#E8547A">moon</i>
+      </div>
+      <span class="sheet-row-label" id="sheet-theme-label">Dark Mode</span>
+    </div>
+    <div class="sheet-toggle" id="sheet-toggle">
+      <div class="sheet-toggle-thumb"></div>
+    </div>
+  </div>
+
+  <div class="sheet-divider"></div>
+
+  <!-- Sign in — shown when logged out -->
+  <div class="sheet-row" id="sheet-login-row" onclick="openAuthFromSheet('login')">
+    <div class="sheet-row-left">
+      <div class="sheet-row-icon" style="background:#F0F4FF">
+        <i class="f7-icons" style="color:#5B7FE8">person_crop_circle</i>
+      </div>
+      <span class="sheet-row-label">Sign in</span>
+    </div>
+    <i class="f7-icons sheet-row-arrow">chevron_right</i>
+  </div>
+
+  <!-- Sign up — shown when logged out -->
+  <div class="sheet-row" id="sheet-signup-row" onclick="openAuthFromSheet('signup')">
+    <div class="sheet-row-left">
+      <div class="sheet-row-icon" style="background:#F0FFF8">
+        <i class="f7-icons" style="color:#2ECC8F">person_badge_plus</i>
+      </div>
+      <span class="sheet-row-label">Create account</span>
+    </div>
+    <i class="f7-icons sheet-row-arrow">chevron_right</i>
+  </div>
+
+  <!-- Log out — shown when logged in -->
+  <div class="sheet-row" id="sheet-logout-row" style="display:none" onclick="logoutFromSheet()">
+    <div class="sheet-row-left">
+      <div class="sheet-row-icon" style="background:#FFF4F4">
+        <i class="f7-icons" style="color:#EF4444">arrow_right_square</i>
+      </div>
+      <span class="sheet-row-label" style="color:#EF4444">Log out</span>
+    </div>
+    <i class="f7-icons sheet-row-arrow">chevron_right</i>
+  </div>
+
+  <div style="height: 32px"></div>
+
+</div>
+
+</div><!-- end app -->
+
 <script src="https://cdn.jsdelivr.net/npm/framework7@8/framework7-bundle.min.js"></script>
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
