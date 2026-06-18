@@ -669,10 +669,11 @@ body.dark .goals-count-badge {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
+  min-height: 56px; 
 }
 
 .goal-item:last-child {
@@ -683,6 +684,8 @@ body.dark .goals-count-badge {
   width: 26px;
   height: 26px;
   min-width: 26px;
+  padding: 9px;       
+  box-sizing: content-box;
   border-radius: 50%;
   border: 2px solid #E8C4D0;
   background: transparent;
@@ -739,12 +742,17 @@ body.dark .checkmark {
   border: 1px solid var(--border);
   cursor: pointer;
   font-size: 13px;
-  padding: 5px 10px;
   border-radius: 100px;
   color: var(--text-light);
   font-family: 'DM Sans', sans-serif;
   transition: all 0.2s;
   line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
 }
 
 .goal-action-btn:hover {
