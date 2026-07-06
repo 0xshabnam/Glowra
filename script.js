@@ -75,13 +75,6 @@ function navigateTo(section) {
   return false;
 }
 
-// Re-render the tracker for this section
-setTimeout(function() {
-  if (section === 'goals')   { renderGoals(); updateProgress(); }
-  if (section === 'water')   { renderWater(); }
-  if (section === 'diet')    { renderDiet(); }
-}, 50);
-
 // ---- Theme toggle ----
 function toggleTheme() {
   document.body.classList.toggle('dark');
@@ -267,14 +260,22 @@ function loginWithUser(user) {
   localStorage.setItem('glow-current-user', JSON.stringify(user));
 
   updateAuthUI(user);
-  reloadAllTrackers();
   hideAuthOverlay();
+
   // Clear all form inputs
-  document.getElementById('login-identifier').value  = '';
-  document.getElementById('login-password').value    = '';
-  document.getElementById('signup-name').value       = '';
-  document.getElementById('signup-identifier').value = '';
-  document.getElementById('signup-password').value   = '';
+  var fields = [
+    'login-identifier', 'login-password',
+    'signup-name', 'signup-identifier', 'signup-password'
+  ];
+  for (var i = 0; i < fields.length; i++) {
+    var el = document.getElementById(fields[i]);
+    if (el) el.value = '';
+  }
+
+  // Reload trackers after short delay so overlay closes smoothly
+  setTimeout(function() {
+    reloadAllTrackers();
+  }, 400);
 }
 
 function logoutUser() {
@@ -295,6 +296,10 @@ function reloadAllTrackers() {
 
 // ---- Update the navbar to show logged in / logged out state ----
 function updateAuthUI(user) {
+  // Update settings sheet
+  updateSheetAuthUI(user);
+
+  // Update navbar if elements exist
   var authBtn   = document.getElementById('nav-auth-btn');
   var userBadge = document.getElementById('nav-user-badge');
   var navAvatar = document.getElementById('nav-avatar');
@@ -307,10 +312,8 @@ function updateAuthUI(user) {
     if (authBtn)   authBtn.style.display   = 'flex';
     if (userBadge) userBadge.style.display = 'none';
   }
-  // Also update the settings sheet
-  updateSheetAuthUI(user);
 }
-
+  
 // ---- Toggle password visibility ----
 function togglePassword(inputId, btn) {
   var input = document.getElementById(inputId);
@@ -351,9 +354,6 @@ function initAuth() {
     updateAuthUI(user);
   }
 }
-
-initAuth();
-
 // ============================================================
 // SETTINGS BOTTOM SHEET
 // ============================================================
@@ -676,12 +676,15 @@ document.getElementById('new-goal-input').addEventListener('keydown', function(e
 });
 
 setTimeout(function() {
+  // Load all trackers
   loadGoals();
   loadWater();
   loadDiet();
   loadWorkout();
   loadCycle();
+
   navigateTo('goals');
+  initAuth();
 }, 300);
 
 
@@ -776,35 +779,7 @@ function renderWater() {
     if (cap)    cap.style.background     = '';
   }
 }
-  var percent = Math.round((waterMl / waterGoal) * 100);
-  document.getElementById('bottle-fill').style.height = percent + '%';
-  document.getElementById('bottle-percent').textContent = percent + '%';
-
-  // Update hero banner
-  var heroMl  = document.getElementById('water-hero-ml');
-  var heroBar = document.getElementById('water-hero-bar');
-  if (heroMl)  heroMl.textContent  = waterMl;
-  if (heroBar) heroBar.style.width = percent + '%';
-  var msgIndex;
-  if (percent === 0)       msgIndex = 0;
-  else if (percent <= 25)  msgIndex = 1;
-  else if (percent <= 50)  msgIndex = 2;
-  else if (percent <= 60)  msgIndex = 3;
-  else if (percent <= 75)  msgIndex = 4;
-  else if (percent < 100)  msgIndex = 5;
-  else                     msgIndex = 6;
-  var msgEl = document.getElementById('water-msg');
-  if (msgEl) msgEl.textContent = waterMessages[msgIndex];
-  var bottle = document.querySelector('.bottle');
-  var cap    = document.querySelector('.bottle-cap');
-  if (percent >= 100) {
-    bottle.style.borderColor = '#3A9FD8';
-    cap.style.background     = '#3A9FD8';
-  } else {
-    bottle.style.borderColor = '';
-    cap.style.background     = '';
-  }
-
+ 
 loadWater();
 
 
