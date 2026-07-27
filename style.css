@@ -1841,3 +1841,27 @@ body.dark .sheet-user {
 .auth-overlay.active .auth-box {
   transform: translateY(0) !important;
 }
+/* Fix keyboard input inside auth overlay */
+.auth-overlay.active {
+  pointer-events: all !important;
+}
+
+.auth-overlay.active .auth-box * {
+  pointer-events: all !important;
+}
+
+.auth-input {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  pointer-events: all !important;
+  position: relative !important;
+  z-index: 100002 !important;
+  opacity: 1 !important;
+  color: var(--text) !important;
+  background: var(--bg) !important;
+}
+
+.auth-input:focus {
+  outline: none !important;
+  border-color: var(--pink) !important;
+}

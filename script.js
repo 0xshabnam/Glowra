@@ -96,8 +96,20 @@ function showAuthOverlay(tab) {
   var overlay = document.getElementById('auth-overlay');
   overlay.classList.add('active');
   switchAuthTab(tab || 'login');
-  // Prevent scrolling while overlay is open
   document.body.style.overflow = 'hidden';
+
+  // Focus first input after overlay opens
+  setTimeout(function() {
+    var firstInput = overlay.querySelector('.auth-input');
+    if (firstInput) firstInput.focus();
+
+    // Make sure Framework7 doesn't block inputs
+    var inputs = overlay.querySelectorAll('.auth-input');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].removeAttribute('readonly');
+      inputs[i].removeAttribute('disabled');
+    }
+  }, 350);
 }
 
 // ---- Hide the auth overlay ----
